@@ -15,7 +15,7 @@ By the way, trying to assign an alias to the model in the `using` statement does
 // complains about extraneous input, does not seem to be recognized by ANTLR.
 using FHIR version '4.0.1' called FHIR
 
-// Local identifiers for models must be the same as the name of the model in
+// Error: Local identifiers for models must be the same as the name of the model in
 // this release of the translator (Model FHIR, Called FHIRx)
 using FHIR version '4.0.1' called FHIRx
 ```
@@ -32,6 +32,29 @@ define FHIRHelpers: 'hi!'
 // Error: Identifier FHIRHelpers is already in use in this library.
 define FHIR: 5
 ```
+
+For functions, the name of the function does not need to be unique, this makes it possible to define overloads. In fact, it seems functions have their own namespace, so function names can overlap with anything, like definitions, valuesets etc. This means the following code compiles just fine:
+
+```
+using FHIR version '4.0.1'
+include cq_core.FHIRHelpers version '4.0.1' called FHIRHelpers
+
+define A: 'hello'
+
+define function A(a Integer, b Integer): a+b
+define function A(a String, b String): a+b
+define function A(): 5
+define function FHIRHelpers(): 4
+```
+
+Oddly, trying to use the identifier for a model *does* give an error:
+
+```
+// Error: Function FHIR is marked external but does not declare a return type.
+define function FHIR: 'no way'
+```
+
+This is probably a bug.
 
 ## Types
 Types are not introduced in a library, but are defined in an external, referenced model. They are given a separate namespace, so the next fragment is totally valid:
@@ -59,7 +82,7 @@ define x: Patient as Patient
 Also, when an expression is expected, one cannot use a type:
 
 ```
-// Could not resolve identifier Organization in the current library.
+// Error: Could not resolve identifier Organization in the current library.
 define Z: Organization
 ```
 
@@ -68,7 +91,7 @@ Assuming types have their own resolution space, let's turn this around and see w
 ```
 define A: 4
 
-// class org.hl7.elm.r1.Null cannot be cast to class 
+// Error: class org.hl7.elm.r1.Null cannot be cast to class 
 // org.hl7.elm.r1.TypeSpecifier (org.hl7.elm.r1.Null and
 // org.hl7.elm.r1.TypeSpecifier are in unnamed module of loader 
 // com.google.cloud.functions.invoker.runner.Invoker$FunctionClassLoader
@@ -90,16 +113,16 @@ What happens if we refer to non-definition things where an expression would be e
 using FHIR version '4.0.1'
 include cq_core.FHIRHelpers version '4.0.1' called FHIRHelpers
 
-// FHIRHelpers is a library and cannot be used as an expression.
+// Error: FHIRHelpers is a library and cannot be used as an expression.
 define X: FHIRHelpers
 
-// Could not resolve identifier FHIR in the current library.
+// Error: Could not resolve identifier FHIR in the current library.
 define Y: FHIR
 
-// Member Patient not found for type null.
+// Error: Member Patient not found for type null.
 define Z: FHIR.Patient
 
-// Could not resolve identifier ToString in library FHIRHelpers.
+// Error: Could not resolve identifier ToString in library FHIRHelpers.
 define Q: FHIRHelpers.ToString
 
 ```
@@ -127,6 +150,19 @@ The compiler correctly catches a recursive call:
 // in a circular reference.
 define S: S
 ```
+
+It is also allowed to reference a function or expression that has not been defined yet:
+
+```
+define function A(): X()
+define function C(): Y
+define E: X()
+define F: Y
+
+define function X(): 6
+define Y: 8
+```
+
 ## Contexts
 
 It gets more subtle with `context`, as context *refers* to a type, introduce a name of a context, but also "effectively" introduce a function with the same name as the context into the namespace:
@@ -142,17 +178,17 @@ So, even though the `context Patient` would normally introduce both a `ContextDe
 
 Contexts should be types (even non-resource types work), so trying to resolve a context with anything else fails:
 ```
-// Could not resolve context name FHIR in model FHIR.
+// Error:  Could not resolve context name FHIR in model FHIR.
 context FHIR
 
-// Could not resolve context name FHIRHelpers in model FHIR.
+// Error: Could not resolve context name FHIRHelpers in model FHIR.
 context FHIRHelpers
 
 context Patient
 
 define Y: Patient
 
-// Could not resolve context name Y in model FHIR.
+// Error: Could not resolve context name Y in model FHIR.
 context Y
 
 ```
@@ -160,7 +196,7 @@ context Y
 It might be a detail, but the error calls out "context name", not "identifier", when resolution fails, which it will do for all other resolution errors:
 
 ```
-/// Could not resolve identifier Y in the current library.
+/// Error: Could not resolve identifier Y in the current library.
 define X: Y
 ```
 
@@ -172,10 +208,8 @@ using FHIR version '4.0.1'
 // Let us give FHIRHelpers a silly name
 include cq_core.FHIRHelpers version '4.0.1' called Patient
 
-// Identifier Patient is already in use in this library
+// Error: Identifier Patient is already in use in this library
 context Patient
 ```
 
 As we see, the "name" "Patient" is now an identifier again, as the error does not use the term "context name" anymore here, but uses "identifier" instead.
-
-
