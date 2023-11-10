@@ -33,6 +33,16 @@ define FHIRHelpers: 'hi!'
 define FHIR: 5
 ```
 
+// Error: Identifier System is already in use in this library.
+The identifier "System" is always already defined, so using that will give an error:
+
+```
+include cq_core.FHIRHelpers version '4.0.1' called System
+
+define "System": 4
+
+```
+
 For functions, the name of the function does not need to be unique, this makes it possible to define overloads. In fact, it seems functions have their own namespace, so function names can overlap with anything, like definitions, valuesets etc. This means the following code compiles just fine:
 
 ```
