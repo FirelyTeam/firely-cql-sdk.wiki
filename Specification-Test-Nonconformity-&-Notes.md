@@ -202,5 +202,5 @@ Tests skipped
 
 **Recommendation:**
 
-Change the expected output of these tests to be a `System.Integer`, as indicated by the spec.
+Change the expected output of these tests to be a `System.Integer`, as indicated by the spec; alternatively, update the specification to be clear that the `Duration` operator returns an interval (to account for uncertainty), where certain results will be expressed as point intervals.  The latter would be a breaking change and should be done with caution.
 
