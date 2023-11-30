@@ -152,7 +152,7 @@ See Round0D5
 
 **Rationale:**
 
-Unit comparison of non-same units is not yet supported.  Quantities used in comparison expressions must have the same unit.
+Quantity comparison of non-same units is not yet supported.  Quantities used in comparison expressions must have the same unit.
 
 **Action:**
 
