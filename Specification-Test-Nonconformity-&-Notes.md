@@ -155,3 +155,11 @@ Test skipped
 **Recommendation:**
 
 Clarify the rounding strategy in the specification and update the expected result of this, and other tests involving `Round`, to be consistent.
+
+### Ln1000
+
+See **Exp1**
+
+### Ln1000.0
+
+See **Exp1**
