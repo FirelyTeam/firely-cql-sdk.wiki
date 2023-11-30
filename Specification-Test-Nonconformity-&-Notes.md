@@ -195,3 +195,7 @@ Test skipped
 **Recommendation:**
 
 Change the expected output of this test to be `5`.
+
+### DateTimeDurationBetweenUncertainInterval 
+
+See DateTimeDurationBetweenYear
