@@ -133,3 +133,31 @@ Clarify the rounding strategy, or fix the expected output of this test.
 ### RoundNeg1D5
 
 See Round0D5
+
+## Comparison Operators
+
+### EquivEqCM1M01
+
+**Expression:**
+
+`1'cm' ~ 0.01'm'`
+
+**Expected result:**
+
+`true'`
+
+**Actual output:**
+
+[Runtime error](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=net-8.0)
+
+**Rationale:**
+
+Unit comparison of non-same units is not yet supported.  Quantities used in comparison expressions must have the same unit.
+
+**Action:**
+
+Test skipped
+
+### QuantityNotEqCM1M01
+
+See EquivEqCM1M01
