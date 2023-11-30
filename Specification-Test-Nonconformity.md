@@ -3,11 +3,15 @@ Here we document any nonconformity in the [specification tests](https://cql.hl7.
 ## Arithmetic Functions
 ### DecimalMinValue
 Expression:
+
 `minimum Decimal`
+
 Expected result:
+
 `-99999999999999999999.99999999`
 
 Actual output:
+
 `-79228162514264337593543950335`
 
 Rationale:
