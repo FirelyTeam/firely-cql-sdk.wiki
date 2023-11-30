@@ -58,3 +58,26 @@ Test skipped
 **Recommendation:**
 
 Change the expression in the test to be `maximum Decimal >= 99999999999999999999.99999999` with an expected output of `true`
+
+### Multiply1CMBy2CM
+**Expression:**
+
+`1.0 'cm' * 2.0 'cm'`
+
+**Expected result:**
+
+`2.0'cm2'`
+
+**Actual output:**
+
+[Runtime error](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=net-8.0)
+
+**Rationale:**
+
+Unit arithmetic is not yet supported.  Quantities used in arithmetic expressions must have the default UCUM unit of `1`.
+
+**Action:**
+
+Test skipped
+
+
