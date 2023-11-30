@@ -29,3 +29,32 @@ Test skipped
 **Recommendation:**
 
 Change the expression in the test to be `minimum Decimal <= -99999999999999999999.99999999` with an expected output of `true`
+
+### DecimalMaxValue
+**Expression:**
+
+`maximum Decimal`
+
+**Expected result:**
+
+`99999999999999999999.99999999`
+
+**Actual output:**
+
+`79228162514264337593543950335`
+
+**Rationale:**
+
+Per the [spec](https://cql.hl7.org/09-b-cqlreference.html#minimum):
+
+> Note that if implementations support larger and/or more precise values than the minimum required precision and scale for Decimal, DateTime, and Time values, they will return the minimum representable decimal for the implementation.
+
+Since the SDK uses the [C# decimal type](https://learn.microsoft.com/en-us/dotnet/api/system.decimal?view=net-8.0) to represent the ELM System.Decimal type, we can represent larger decimals than the maximum required by the specification.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+Change the expression in the test to be `maximum Decimal >= 99999999999999999999.99999999` with an expected output of `true`
