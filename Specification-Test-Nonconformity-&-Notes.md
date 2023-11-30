@@ -198,9 +198,9 @@ Per the [spec](https://cql.hl7.org/09-b-cqlreference.html#duration):
 
 **Action:**
 
-Test skipped
+Tests skipped
 
 **Recommendation:**
 
-Change the expected output of these tests to be an integer, as indicated by the spec.
+Change the expected output of these tests to be a `System.Integer`, as indicated by the spec.
 
