@@ -148,11 +148,11 @@ See Multiply1CMBy2CM
 
 **Expected result:**
 
-`true'`
+`true`
 
 **Actual output:**
 
-[Runtime error](https://learn.microsoft.com/en-us/dotnet/api/system.notsupportedexception?view=net-8.0)
+`false`
 
 **Rationale:**
 
