@@ -199,3 +199,11 @@ Change the expected output of this test to be `5`.
 ### DateTimeDurationBetweenUncertainInterval 
 
 See DateTimeDurationBetweenYear
+
+### DateTimeDurationBetweenUncertainInterval2
+
+See DateTimeDurationBetweenYear
+
+### DateTimeDurationBetweenUncertainAdd
+
+See DateTimeDurationBetweenYear
