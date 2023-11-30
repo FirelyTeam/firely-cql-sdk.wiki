@@ -168,9 +168,17 @@ See EquivEqCM1M01
 
 ## Date/Time Operators
 
-### DateTimeDurationBetweenYear
+### Duration between tests
 
-**Expression:**
+**Affected tests**
+
+- DateTimeDurationBetweenYear
+- DateTimeDurationBetweenUncertainInterval
+- DateTimeDurationBetweenUncertainInterval2
+- DateTimeDurationBetweenUncertainAdd
+- DateTimeDurationBetweenUncertainSubtract
+
+**Example expression (DateTimeDurationBetweenYear):**
 
 `years between DateTime(2005) and DateTime(2010)`
 
@@ -194,16 +202,5 @@ Test skipped
 
 **Recommendation:**
 
-Change the expected output of this test to be `5`.
+Change the expected output of these tests to be an integer, as indicated by the spec.
 
-### DateTimeDurationBetweenUncertainInterval 
-
-See DateTimeDurationBetweenYear
-
-### DateTimeDurationBetweenUncertainInterval2
-
-See DateTimeDurationBetweenYear
-
-### DateTimeDurationBetweenUncertainAdd
-
-See DateTimeDurationBetweenYear
