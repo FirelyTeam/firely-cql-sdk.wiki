@@ -177,6 +177,9 @@ See EquivEqCM1M01
 - DateTimeDurationBetweenUncertainInterval2
 - DateTimeDurationBetweenUncertainAdd
 - DateTimeDurationBetweenUncertainSubtract
+- DateTimeDurationBetweenUncertainMultiply
+- DateTimeDurationBetweenUncertainDiv
+- DateTimeDurationBetweenMonthUncertain2
 
 **Example expression (DateTimeDurationBetweenYear):**
 
