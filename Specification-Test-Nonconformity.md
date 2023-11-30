@@ -105,3 +105,29 @@ Test skipped
 **Recommendation:**
 
 The [spec](https://cql.hl7.org/09-b-cqlreference.html#power) discusses behavior for mixed argument types, but does not explicitly state that when `Power` is used with two `Integer` arguments that the result type should also be an `Integer` and decimal portions will be truncated.  Given the behavior of the cql-to-elm reference implementation, that behavior is established.  This contradicts the expected result of the test.  Either the translator has to be updated to match the test, or the test should have an expected outcome of `0`.  In both cases, the spec should be updated to clarify this.
+
+### RoundNeg0D5
+
+**Expression:**
+
+`Round(-0.5)`
+
+**Expected result:**
+
+`0.0`
+
+**Actual output:**
+
+`-1`
+
+**Rationale:**
+
+The [spec](https://cql.hl7.org/09-b-cqlreference.html#round) uses the language "traditional round" to describe the rounding method.  .NET defines [five rounding strategies](https://learn.microsoft.com/en-us/dotnet/api/system.midpointrounding?view=net-8.0#fields), none the which is named "traditional".  This SDK uses the `AwayFromZero` rounding strategy.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+Clarify the rounding strategy in the specification and include an example with negative numbers.
