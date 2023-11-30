@@ -165,3 +165,33 @@ Test skipped
 ### QuantityNotEqCM1M01
 
 See EquivEqCM1M01
+
+## Date/Time Operators
+
+### DateTimeDurationBetweenYear
+
+**Expression:**
+
+`years between DateTime(2005) and DateTime(2010)`
+
+**Expected result:**
+
+`Interval[4,5]`
+
+**Actual output:**
+
+`5`
+
+**Rationale:**
+
+Per the [spec](https://cql.hl7.org/09-b-cqlreference.html#duration):
+
+> The result of this operation is always an integer; any fractional periods are dropped.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+Change the expected output of this test to be `5`.
