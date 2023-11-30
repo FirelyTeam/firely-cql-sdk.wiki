@@ -146,7 +146,7 @@ Clarify the rounding strategy in the specification and include an example with n
 
 **Rationale:**
 
-This test contradicts the rounding strategy of "to zero" rounding strategy that must be be employed for all other tests involving the `Round` keyword to pass.
+This test contradicts the rounding strategy of "to zero" that must be be employed for all other tests involving the `Round` keyword to pass.
 
 **Action**
 
