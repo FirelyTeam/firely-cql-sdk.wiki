@@ -106,7 +106,7 @@ Test skipped
 
 The [spec](https://cql.hl7.org/09-b-cqlreference.html#power) discusses behavior for mixed argument types, but does not explicitly state that when `Power` is used with two `Integer` arguments that the result type should also be an `Integer` and decimal portions will be truncated.  Given the behavior of the cql-to-elm reference implementation, that behavior is established.  This contradicts the expected result of the test.  Either the translator has to be updated to match the test, or the test should have an expected outcome of `0`.  In both cases, the spec should be updated to clarify this.
 
-### RoundNeg0D5
+### Round0D5
 
 **Expression:**
 
@@ -114,52 +114,22 @@ The [spec](https://cql.hl7.org/09-b-cqlreference.html#power) discusses behavior 
 
 **Expected result:**
 
-`0.0`
+`1.0`
 
 **Actual output:**
 
-`0.0`
+`0`
 
 **Rationale:**
 
-The [spec](https://cql.hl7.org/09-b-cqlreference.html#round) uses the language "traditional round" to describe the rounding method.  .NET defines [five rounding strategies](https://learn.microsoft.com/en-us/dotnet/api/system.midpointrounding?view=net-8.0#fields), none of which is named "traditional".  Based on the expectations of the cumulative rounding tests, "traditional" round is the "to zero" strategy.
+The [spec](https://cql.hl7.org/09-b-cqlreference.html#round) uses the language "traditional round" to describe the rounding method.  We use the [default rounding strategy](https://learn.microsoft.com/en-us/dotnet/api/system.math.round?view=net-8.0#system-math-round(system-decimal-system-int32)) which is described in the language as "to nearest."  For reference, .NET has devoted significant thought to this [here](https://learn.microsoft.com/en-us/dotnet/api/system.math.round?view=net-8.0#midpoint-values-and-rounding-conventions).
 
-> The strategy of directed rounding toward zero, with the result closest to and no greater in magnitude than the infinitely precise result.
-
-**Recommendation:**
-
-Clarify the rounding strategy in the specification and include an example with negative numbers.
-
-### Exp1
-
-**Expression:**
-
-`Round(Exp(1), 8)`
-
-**Expected result:**
-
-`2.71828183`
-
-**Actual output:**
-
-`2.71828182`
-
-**Rationale:**
-
-This test contradicts the rounding strategy of "to zero" that must be be employed for all other tests involving the `Round` keyword to pass.
-
-**Action**
-
-Test skipped
+This test contradicts the others when using the "to nearest" rounding.
 
 **Recommendation:**
 
-Clarify the rounding strategy in the specification and update the expected result of this, and other tests involving `Round`, to be consistent.
+Clarify the rounding strategy, or fix the expected output of this test.
 
-### Ln1000
+### RoundNeg1D5
 
-See **Exp1**
-
-### Ln1000.0
-
-See **Exp1**
+See ###Round0D5
