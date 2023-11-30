@@ -80,4 +80,28 @@ Unit arithmetic is not yet supported.  Quantities used in arithmetic expressions
 
 Test skipped
 
+### Power2ToNeg2
 
+**Expression:**
+
+`Power(2, -2)`
+
+**Expected result:**
+
+`0.25`
+
+**Actual output:**
+
+`0`
+
+**Rationale:**
+
+As converted to ELM, the result type of this expression is defined to be `System.Integer`.  Obeying this result type requires that we truncate from `0.25`, the mathematically correct result, to `0`.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+The [spec](https://cql.hl7.org/09-b-cqlreference.html#power) discusses behavior for mixed argument types, but does not explicitly state that when `Power` is used with two `Integer` arguments that the result type should also be an `Integer` and decimal portions will be truncated.  Given the behavior of the cql-to-elm reference implementation, that behavior is established.  This contradicts the expected result of the test.  Either the translator has to be updated to match the test, or the test should have an expected outcome of `0`.  In both cases, the spec should be updated to clarify this.
