@@ -134,6 +134,10 @@ Clarify the rounding strategy, or fix the expected output of this test.
 
 See Round0D5
 
+### TruncatedDivide10d1ByNeg3D1Quantity
+
+See Multiply1CMBy2CM
+
 ## Comparison Operators
 
 ### EquivEqCM1M01
