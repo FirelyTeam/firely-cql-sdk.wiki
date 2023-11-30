@@ -17,7 +17,9 @@ Here we document any nonconformity in the [specification tests](https://cql.hl7.
 **Rationale:**
 
 Per the [spec](https://cql.hl7.org/09-b-cqlreference.html#minimum):
-`Note that if implementations support larger and/or more precise values than the minimum required precision and scale for Decimal, DateTime, and Time values, they will return the minimum representable decimal for the implementation.`
+
+> Note that if implementations support larger and/or more precise values than the minimum required precision and scale for Decimal, DateTime, and Time values, they will return the minimum representable decimal for the implementation.
+
 Since the SDK uses the [C# decimal type](https://learn.microsoft.com/en-us/dotnet/api/system.decimal?view=net-8.0) to represent the ELM System.Decimal type, we can represent smaller decimals than the minimum required by the specification.
 
 **Action:**
