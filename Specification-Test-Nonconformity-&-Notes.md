@@ -129,3 +129,29 @@ The [spec](https://cql.hl7.org/09-b-cqlreference.html#round) uses the language "
 **Recommendation:**
 
 Clarify the rounding strategy in the specification and include an example with negative numbers.
+
+### Exp1
+
+**Expression:**
+
+`Round(Exp(1), 8)`
+
+**Expected result:**
+
+`2.71828183`
+
+**Actual output:**
+
+`2.71828182`
+
+**Rationale:**
+
+This test contradicts the rounding strategy of "to zero" rounding strategy that must be be employed for all other tests involving the `Round` keyword to pass.
+
+**Action**
+
+Test skipped
+
+**Recommendation:**
+
+Clarify the rounding strategy in the specification and update the expected result of this, and other tests involving `Round`, to be consistent.
