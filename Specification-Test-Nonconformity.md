@@ -122,7 +122,9 @@ The [spec](https://cql.hl7.org/09-b-cqlreference.html#power) discusses behavior 
 
 **Rationale:**
 
-The [spec](https://cql.hl7.org/09-b-cqlreference.html#round) uses the language "traditional round" to describe the rounding method.  .NET defines [five rounding strategies](https://learn.microsoft.com/en-us/dotnet/api/system.midpointrounding?view=net-8.0#fields), none the which is named "traditional".  This SDK uses the `AwayFromZero` rounding strategy.
+The [spec](https://cql.hl7.org/09-b-cqlreference.html#round) uses the language "traditional round" to describe the rounding method.  .NET defines [five rounding strategies](https://learn.microsoft.com/en-us/dotnet/api/system.midpointrounding?view=net-8.0#fields), none of which is named "traditional".  This SDK uses the `AwayFromZero` rounding strategy, which is described as:
+
+> The strategy of rounding to the nearest number, and when a number is halfway between two others, it's rounded toward the nearest number that's away from zero.
 
 **Action:**
 
