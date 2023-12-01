@@ -207,3 +207,20 @@ Tests skipped
 
 Change the expected output of these tests to be a `System.Integer`, as indicated by the spec; alternatively, update the specification to be clear that the `Duration` operator returns an interval (to account for uncertainty), where certain results will be expressed as point intervals.  The latter would be a breaking change and should be done with caution.
 
+### Add/Subtract tests
+
+**Example tests**
+
+- DateTimeAdd2YearsByDays
+
+**Recommendation:**
+
+Per the spec:
+
+> For partial date/time values where the time-valued quantity is more precise than the partial date/time, the operation is performed by converting the time-based quantity to the most precise value specified in first argument (truncating any resulting decimal portion) and then adding it to the first argument.
+
+The method for converting `730 days` to years would be to divide 730 by 365 days (or to multiply by 1/365).  Floating point math computations can produce a value that is not exactly 2.0 but is rather something like 1.99999999986.  In this case, if the implementation truncates the decimal portion after the imprecise floating point mathematics, it could result in 1 year instead of 2, as expected by the test (`DateTime(2014) + 730 days = @2016`).
+
+This SDK rounds all conversions to a precision of 8 decimal places, which will round the imprecise sub-2.0 floating point value to 2.0, thus satisfying this test.
+
+Our recommendation is to update the spec to formalize this rounding process.
