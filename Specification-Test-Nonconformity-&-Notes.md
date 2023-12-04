@@ -277,3 +277,37 @@ The language in the spec should be clarified and reworded, e.g.:
 
 > For the point overload, this operator returns true if the interval contains (i.e. includes) the point and **the point is not exactly equal to either the start or the end of the interval**.  For point intervals whose value is the point, this operator returns `false`.
 
+## List operators
+
+### SortDatesAsc
+**Expression:**
+
+`({ DateTime(2012, 10, 5, 10), DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5) }) S sort asc`
+
+**Expected result:**
+
+`{DateTime(2012, 1, 1), DateTime(2012, 1, 1, 12), DateTime(2012, 10, 5), DateTime(2012, 10, 5, 10)}`
+
+**Actual output:**
+
+`{DateTime(2012, 1, 1, 12), DateTime(2012, 1, 1), DateTime(2012, 10, 5), DateTime(2012, 10, 5, 10)}`
+
+**Rationale:**
+
+This test is invalid.  Comparing date times with different precision is defined to return `null`, and that behavior is tested consistently elsewhere in the tests, and is explicitly stated in the `greater than` operator language:
+
+> For Date, DateTime, and Time values, the comparison is performed by considering each precision in order, beginning with years (or hours for time values). If the values are the same, comparison proceeds to the next precision; if the first value is greater than the second, the result is true; if the first value is less than the second, the result is false; **if one input has a value for the precision and the other does not, the comparison stops and the result is null;** if neither input has a value for the precision or the last precision has been reached, the comparison stops and the result is false. For example:
+
+While sorting, we use the same comparison logic as we do for other logic per the spec, because sorting is implemented automatically by C# using the [OrderBy method](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.orderby?view=net-8.0).  During sort, when the comparison is `null`, we allow the ordering of the resulting list to be arbitrary, which explains the inconsistency in the result where in one case, the value with higher precision is sorted first and later, the value with higher precision is sorted second.
+
+Although it would be possible to implement comparers explicitly used for sorting that unambiguously sort higher precision DateTime values as after lower precision ones when all other values are equal, this contradicts the intent of the spec in other places.
+
+The language in the [author's guide](https://cql.hl7.org/02-authorsguide.html#sorting) does not discuss this situation, nor is there a `sort` operator in Appendix B.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+Sort tests should not contain comparisons of DateTime with different precision because the behavior is explicitly undefined by the specification.
