@@ -347,3 +347,37 @@ Test skipped
 **Recommendation:**
 
 Either change the expression to `{1, 2, 3} includes {} as List<Integer>` or modify the specification to note that all lists are said to include every empty list regardless of what their type is.  That could result in some non-intuitive scenarios like `{1, 2, 3} includes {} as List<Boolean>`, so it might be better to word the specification that all lists include an empty list of element type `System.Any`.
+
+### List equivalence
+
+**Affected tests:**
+- EquivalentABCAnd123
+- Equivalent123AndABC
+- Equivalent123AndString123
+
+**Example expression:**
+
+`{ 'a', 'b', 'c' } ~ { 1, 2, 3 }`
+
+**Expected result:**
+
+`false`
+
+**Actual output:**
+
+Translation error
+
+**Rationale:**
+
+The reference CQL-to-ELM implementation produces this error on this expression:
+> Could not resolve call to operator Equivalent with signature (list<System.String>,list<System.Integer>).
+
+This is the correct error.  Comparing two lists of disparate element types is an error.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+Remove these tests.
