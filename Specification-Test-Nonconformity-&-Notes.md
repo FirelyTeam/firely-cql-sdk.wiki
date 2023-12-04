@@ -311,3 +311,7 @@ Test skipped
 **Recommendation:**
 
 Sort tests should not contain comparisons of DateTime with different precision because the behavior is explicitly undefined by the specification.  The specification is clear in multiple places that comparing DateTime with different precision returns `null` as an analogue of _undefined_.  Thus, the resulting order of this sort does not have only one definitively correct result but several possible ones.  The only assertion that is invariant in this test is that in the resulting list, the indices of both `DateTime(2012, 1, 1)` and `DateTime(2012, 1, 1, 12)` must be less than the indices of `DateTime(2012, 10, 5)` and `DateTime(2012, 10, 5, 10)`.
+
+### SortDatesDesc
+
+See SortDatesAsc
