@@ -331,8 +331,6 @@ Runtime error
 
 **Rationale:**
 
-Because the empty list `{}` is not cast to `List<System.Integer>`, the operator is an overload of 
-
 The [spec](https://cql.hl7.org/09-b-cqlreference.html#includes-1) defines only this overload:
 >`includes(left List<T>, right List<T>) Boolean`
 
