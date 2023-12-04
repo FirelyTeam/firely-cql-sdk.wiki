@@ -224,3 +224,32 @@ The method for converting `730 days` to years would be to divide 730 by 365 days
 This SDK rounds all conversions to a precision of 8 decimal places, which will round the imprecise sub-2.0 floating point value to 2.0, thus satisfying this test.
 
 Our recommendation is to update the spec to formalize this rounding process.
+
+## Interval tests
+
+### TestMeetsAfterNull
+**Expression:**
+
+`Interval(null, 5] meets after Interval[11, null)`
+
+**Expected result:**
+
+`false`
+
+**Actual output:**
+
+`null`
+
+**Rationale:**
+
+This test has the same basic pattern as another test, `TestIntersectNull`, whose expression is `Interval[1, 10] intersect Interval[5, null)` and whose expected result is `null` because having an open `null` endpoint makes this operation undefined.  The `meets after` operator is specifically concerned with the low value of the first operand and the high value of the second operand, as per the spec:
+
+> the meets after operator returns true if the first interval starts immediately after the second interval ends.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+Interval tests where any of the operands contain a low or high value which is both `null` and open should behave the same way.
