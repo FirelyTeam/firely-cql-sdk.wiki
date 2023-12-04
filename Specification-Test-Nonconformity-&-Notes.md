@@ -334,7 +334,7 @@ Runtime error
 The [spec](https://cql.hl7.org/09-b-cqlreference.html#includes-1) defines only this overload:
 >`includes(left List<T>, right List<T>) Boolean`
 
-Both lists must have the same element type.  The element type of an empty list `{}` is `List<System.Any>`.
+Both lists must have the same element type.  The element type of an empty list `{}` is `List<System.Any>`.  `List<System.Integer>` is not covariant with `List<System.Any>`.
 
 **Action:**
 
