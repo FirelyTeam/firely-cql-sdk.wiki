@@ -253,3 +253,27 @@ Test skipped
 **Recommendation:**
 
 Interval tests where any of the operands contain a low or high value which is both `null` and open should behave the same way.
+
+### TimeProperContainsFalse
+**Expression:**
+
+`Interval[@T12:00:00.000, @T21:59:59.999] properly includes @T12:00:00.000`
+
+**Expected result:**
+
+`false`
+
+**Actual output:**
+
+`false`
+
+**Recommendation:**
+
+The specification is unclear about this.  It says:
+
+> For the point overload, this operator returns true if the interval contains (i.e. includes) the point, and the interval is not a unit interval containing only the point.
+
+The language in the spec should be clarified and reworded, e.g.:
+
+> For the point overload, this operator returns true if the interval contains (i.e. includes) the point and **the point is not exactly equal to either the start or the end of the interval**.  For point intervals whose value is the point, this operator returns `false`.
+
