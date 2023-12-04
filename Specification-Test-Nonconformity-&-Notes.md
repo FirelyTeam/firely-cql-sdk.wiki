@@ -316,8 +316,12 @@ Sort tests should not contain comparisons of DateTime with different precision b
 
 See SortDatesAsc
 
-### Includes123AndEmpty
-**Expression:**
+### Non-typed lists
+**Affected tests:**
+- IncludedInEmptyAnd123
+- Includes123AndEmpty
+
+**Example expression:**
 
 `{1, 2, 3} includes {}`
 
