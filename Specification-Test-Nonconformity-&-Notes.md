@@ -348,12 +348,15 @@ Test skipped
 
 Either change the expression to `{1, 2, 3} includes {} as List<Integer>` or modify the specification to note that all lists are said to include every empty list regardless of what their type is.  That could result in some non-intuitive scenarios like `{1, 2, 3} includes {} as List<Boolean>`, so it might be better to word the specification that all lists include an empty list of element type `System.Any`.
 
-### List equivalence
+### List comparisons with different element types
 
 **Affected tests:**
 - EquivalentABCAnd123
 - Equivalent123AndABC
 - Equivalent123AndString123
+- NotEqualABCAnd123
+- NotEqual123AndABC
+- NotEqual123AndString123
 
 **Example expression:**
 
@@ -381,3 +384,34 @@ Test skipped
 **Recommendation:**
 
 Remove these tests.
+
+### Properly includes null
+
+**Affected tests:**
+- ProperContainsNullRightFalse
+- ProperContainsNullRightTrue
+
+**Example expression:
+`{'s', 'u', 'n'} properly includes null`
+
+**Expected result:**
+
+`false`
+
+**Actual output:**
+
+`null`
+
+**Rationale:**
+
+[Appendix B](https://cql.hl7.org/09-b-cqlreference.html#properly-includes-1) explicitly states:
+
+> If either argument is null, the result is null.
+
+**Action:**
+
+Test skipped
+
+**Recommendation:**
+
+Change the expected result of these tests to `null`.
