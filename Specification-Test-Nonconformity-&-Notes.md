@@ -391,7 +391,7 @@ Remove these tests.
 - ProperContainsNullRightFalse
 - ProperContainsNullRightTrue
 
-**Example expression:
+**Example expression:**
 `{'s', 'u', 'n'} properly includes null`
 
 **Expected result:**
