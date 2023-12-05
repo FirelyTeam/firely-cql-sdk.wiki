@@ -168,7 +168,7 @@ See EquivEqCM1M01
 
 ## Date/Time Operators
 
-### Duration between tests
+### Operators returning uncertainty intervals
 
 **Affected tests**
 
@@ -180,6 +180,7 @@ See EquivEqCM1M01
 - DateTimeDurationBetweenUncertainMultiply
 - DateTimeDurationBetweenUncertainDiv
 - DateTimeDurationBetweenMonthUncertain2
+- DateTimeUncertain
 
 **Example expression (DateTimeDurationBetweenYear):**
 
@@ -205,7 +206,7 @@ Tests skipped
 
 **Recommendation:**
 
-Change the expected output of these tests to be a `System.Integer`, as indicated by the spec; alternatively, update the specification to be clear that the `Duration` operator returns an interval (to account for uncertainty), where certain results will be expressed as point intervals.  The latter would be a breaking change and should be done with caution.
+Change the expected output of these tests to be a `System.Integer`, as indicated by the spec; alternatively, update the specification to be clear that the `Duration` operator returns an interval (to account for uncertainty), where results that can be certainly computed will be expressed as point intervals.  The latter would be a breaking change (to existing CQL measures and libraries) and should be done with caution.
 
 ### Add/Subtract tests
 
