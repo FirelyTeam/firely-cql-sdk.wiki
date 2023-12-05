@@ -80,9 +80,22 @@ Unit arithmetic is not yet supported.  Quantities used in arithmetic expressions
 
 Test skipped
 
-### Power2ToNeg2
+### Power operations with two integer operands
 
-**Expression:**
+**Affected tests:**
+
+- Power2ToNeg2
+- DecimalOneStep
+- DecimalPosOneStep
+- DecimalNegOneStep
+- DecimalTwoStep
+- DecimalPosTwoStep
+- DecimalNegTwoStep
+- DecimalTenStep
+- DecimalPosTenStep
+- DecimalNegTenStep
+
+**Example expression:**
 
 `Power(2, -2)`
 
