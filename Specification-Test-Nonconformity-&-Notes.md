@@ -357,6 +357,9 @@ Either change the expression to `{1, 2, 3} includes {} as List<Integer>` or modi
 - NotEqualABCAnd123
 - NotEqual123AndABC
 - NotEqual123AndString123
+- ProperIncludes123AndEmpty
+- ProperIncludedInEmptyAnd123
+- Union123AndEmpty
 
 **Example expression:**
 
@@ -385,11 +388,14 @@ Test skipped
 
 Remove these tests.
 
-### Properly includes null
+### List operators with null operands
 
 **Affected tests:**
 - ProperContainsNullRightFalse
 - ProperContainsNullRightTrue
+- ProperInNullRightFalse
+- ProperInNullRightTrue
+- ProperlyIncludesNullLeft
 
 **Example expression:**
 `{'s', 'u', 'n'} properly includes null`
@@ -415,3 +421,15 @@ Test skipped
 **Recommendation:**
 
 Change the expected result of these tests to `null`.
+
+## Type operators
+
+### ToDateTime with timezone offset in minutes
+
+**Affected tests:**
+-ToDateTime4
+-ToDateTime5
+
+**Rationale:**
+
+The CQL-to-ELM translator [does not handle minutes in timezone offsets properly.](https://github.com/cqframework/clinical_quality_language/issues/1298)
