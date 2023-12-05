@@ -427,9 +427,14 @@ Change the expected result of these tests to `null`.
 ### ToDateTime with timezone offset in minutes
 
 **Affected tests:**
--ToDateTime4
--ToDateTime5
+
+- ToDateTime4
+- ToDateTime5
 
 **Rationale:**
 
 The CQL-to-ELM translator [does not handle minutes in timezone offsets properly.](https://github.com/cqframework/clinical_quality_language/issues/1298)
+
+**Action:**
+
+Test skipped
