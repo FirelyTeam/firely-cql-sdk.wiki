@@ -61,7 +61,7 @@ define "Initial Population Count":
 Into:
 ```
 define "Initial Population Count":
-  Count(**(from [Patient] patient return "In Initial Population"(patient))** IP where IP is true)
+  Count((from [Patient] patient return "In Initial Population"(patient)) IP where IP is true)
 ```
 
 This implies that `In Initial Population` is able to take a parameter.  Since it is a `define`, there is also an implicit transform from:
@@ -119,7 +119,7 @@ The code for the cross-context query, `Initial Population Count`, becomes:
 
 ```C#
 
-private int? Initial_Population_Count_1_Value() => 
+private int? Initial_Population_Count_Value() => 
 	context.Operators
 		.CountOrNull<bool?>(context.Operators
 			.WhereOrNull<bool?>(context.Operators
@@ -131,3 +131,12 @@ private int? Initial_Population_Count_1_Value() =>
 ```
 
 The relevant point is the call to `SelectOrNull`.  The `source` parameter is an unqualified `RetrieveByValueSet`, passing `null` for value set and code path parameters (e.g., equivalent to the CQL retrieve `[Patient]`).  The lambda is calling the `In Initial Population` function, passing each `Patient` as its `retrieveContext` parameter.
+
+This table summarizes the behavior of cross-context execution:
+
+|  | Filtered | Unfiltered |
+| ------------- | ------------- | ------------- |
+| Filtered | Propagate the `retrieveContext` parameter  | Call normally |
+| Unfiltered | Call with each `t` in `[T]` | Call normally |
+
+It is also important to note that it is not possible for a `context T` definition to reference a `context U` definition,, unless `U` is assignable to `T`, e.g. `context Patient` would be allowed to call `context Resource` definitions, but not vice versa.  This is not currently implemented in CQL-to-ELM translation but is semantically valid.
