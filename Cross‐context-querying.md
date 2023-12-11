@@ -1,3 +1,5 @@
+**Note: this feature is a work in progress in its own feature branch and is not generally available.**
+
 We will refer to two types of execution:
 - **Unfiltered**, in which either no context has been defined, or the `context Unfiltered` statement precedes the definition
 - **Typed**, in which the `context T` statement precedes the definition; `T` must be a type for which the `Retrieve` operation is defined
