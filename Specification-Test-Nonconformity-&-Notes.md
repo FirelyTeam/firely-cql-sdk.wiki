@@ -181,6 +181,23 @@ See EquivEqCM1M01
 
 ## Date/Time Operators
 
+### Operators whose expected results are dates with a trailing T
+
+**Example expression (DateTimeDurationBetweenYear):**
+
+Output of test DateTimeDay is expected to be:
+`@2003-10-29T`
+
+**Actual result:**
+The reference implementation of cql-to-elm accepts these as valid ISO-8601 dates.
+
+**Expected result:**
+An error that this is an invalid literal.
+
+**Rationale:**
+The ISO-8601 standard does not allow dates to finish with a trailing T.  These strings are invalid and should not be tolerated by any implementation.
+
+
 ### Operators returning uncertainty intervals
 
 **Affected tests**
