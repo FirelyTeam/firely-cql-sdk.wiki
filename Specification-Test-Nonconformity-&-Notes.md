@@ -469,3 +469,27 @@ The CQL-to-ELM translator [does not handle minutes in timezone offsets properly.
 **Action:**
 
 Test skipped
+
+## String Functions
+### Indexers with function usage
+**Affected tests:**
+
+- IndexerNullNull
+- IndexerANull
+- IndexerNull1String
+- IndexerAB0
+- IndexerAB1
+- IndexerAB2
+- IndexerABNeg1
+
+**Example expression:**
+
+`Indexer('a', null)`
+
+**Comment:**
+
+The only problem with this test, and several others is that functional usage is not documented [in the spec](https://cql.hl7.org/09-b-cqlreference.html#indexer).
+
+**Recommendation:**
+
+Either add functional usage to `Indexer` or document it in the specification.  Indexer's functional usage is currently supported in the cql-to-elm reference implementation.
