@@ -123,7 +123,7 @@ The [spec](https://cql.hl7.org/09-b-cqlreference.html#power) discusses behavior 
 
 **Expression:**
 
-`Round(-0.5)`
+`Round(0.5)`
 
 **Expected result:**
 
