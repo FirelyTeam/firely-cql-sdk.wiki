@@ -347,38 +347,6 @@ Sort tests should not contain comparisons of DateTime with different precision b
 
 See SortDatesAsc
 
-### Non-typed lists
-**Affected tests:**
-- IncludedInEmptyAnd123
-- Includes123AndEmpty
-
-**Example expression:**
-
-`{1, 2, 3} includes {}`
-
-**Expected result:**
-
-`true`
-
-**Actual output:**
-
-Runtime error
-
-**Rationale:**
-
-The [spec](https://cql.hl7.org/09-b-cqlreference.html#includes-1) defines only this overload:
->`includes(left List<T>, right List<T>) Boolean`
-
-Both lists must have the same element type.  The element type of an empty list `{}` is `List<System.Any>`.  `List<System.Integer>` is not covariant with `List<System.Any>`.
-
-**Action:**
-
-Test skipped
-
-**Recommendation:**
-
-Either change the expression to `{1, 2, 3} includes {} as List<Integer>` or modify the specification to note that all lists are said to include every empty list regardless of what their type is.  That could result in some non-intuitive scenarios like `{1, 2, 3} includes {} as List<Boolean>`, so it might be better to word the specification that all lists include an empty list of element type `System.Any`.
-
 ### List comparisons with different element types
 
 **Affected tests:**
