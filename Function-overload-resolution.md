@@ -157,3 +157,10 @@ The system types that are class types are:
 
 All other types are simple types.
 
+7. If `EnableIntervalPromotion` is configured, `to` is an `Interval` type, and `from` can be promoted, return `IntervalPromotion`, else continue.
+
+An interval can be promoted if the cost of converting `from` to the point type of `to` is not `Incompatible`.
+
+8.  If `EnableListDemotion` is configured, `from` is an `List` type and can be demoted, return `ListDemotion`, else continue.
+
+A list can be demoted if the cost of converting its element type to `to` is not `Incompatible`.
