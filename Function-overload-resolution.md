@@ -99,3 +99,61 @@ Incompatible = 1000
 ```
 
 This order corresponds to the language of the specification.
+
+The function follows these steps in order.
+
+1.  Check if `from`'s type is an **exact match** with `from`.  If `true`, return `ExactMatch`, else continue.
+
+Exact match compares type specifiers according to [§4.3 Type Testing](https://cql.hl7.org/03-developersguide.html#type-testing).  In particular, it performs an `Identity` check.
+
+2.  If `to` is an `Interval` whose point type is not *valid*, return `Incompatible`, else continue.
+
+This is an undocumented rule that does not appear in the specification language, but is established through tests.  Without this check, a number of the published specification tests will result in ambiguities.
+
+It comes in this order because if `from` is `Interval<Any>` and `to` is `Interval<Any>`, this should constitute an exact match.  If `from` is an `Interval<T>`, then the subtype check that comes immediately after this one will return `true` because `Interval<T>` is always a subtype of `Interval<Any>` for all `T`.
+
+3.  Check if `from`'s type is a subtype of `to`.  If `true`, return `Subtype`, else continue.
+
+4.  Check if `from`'s type is `Any`.  If `true`, return `Compatible`, else continue.
+
+The language from the specification for `Compatible` says this:
+
+> Compatible – If the invocation type is compatible with the declared type of the argument (e.g., the invocation type is Any)
+
+The specification here uses **invocation type** to mean the type of the argument.
+
+The purpose of this is primarily to allow this kind of usage:
+
+```
+define function TakesInteger(x Integer): x
+
+define "Call with null": TakesInteger(null)
+```
+5. Check if `from`'s type can be cast to `to`.  If `true`, return `Cast`, else continue.
+
+Specifically, we check whether `to` is a subtype of `from`.  For example, the conversion from `Any` to `Integer` requires a cast.
+
+We also consider list element types and interval point types here, allowing `List<Any>` to be cast to `List<Integer>` and `Interval<Any>` to be cast to `Interval<Integer>`.
+
+We also check that when `from` is a `Choice` type:
+- If `to` is also a `Choice` type, then there must be a pair `(typeInFrom, typeInTo)` where `typeInFrom` can be cast to `typeInTo`
+- Else, there must be a pair `(typeInFrom, to)` where `typeInFrom` can be cast to `to`.
+
+Otherwise, if `to` is a `Choice` type, then there must be a pair `(from, typeInTo)` where `from` can be cast to `typeInTo`.
+
+
+6. Check if `from` can be implicitly cast to `to`.  If `true`, then if `to` is a simple type, return `ImplicitToSimpleType`, els return `ImplicitToClassType`, else continue.
+
+Implicit conversions are defined in [§4.6.3](https://cql.hl7.org/03-developersguide.html#implicit-conversions).  The determination of whether a type is a simple type or a class type is based on how it is declared in the model information.
+
+The system types that are class types are:
+* Quantity
+* Ratio
+* Code
+* Concept
+* Vocabulary
+* ValueSet
+* CodeSystem
+
+All other types are simple types.
+
