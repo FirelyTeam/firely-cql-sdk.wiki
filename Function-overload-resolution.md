@@ -179,6 +179,8 @@ If none of the options for coercing `from` to `to` result in success, then `from
 
 ## Coercing
 
+Arguments are always coerced when bound to a function's operands.  In the trivial case where the argument and the operand are exactly the same type, no coercion takes place and the argument is bound directly to the operand.  In all other cases, some coercion takes place, which generates new ELM nodes.
+
 ```C#
 CoercionResult<Expression> Coerce(Expression expression, TypeSpecifier to)
 ```
@@ -202,4 +204,94 @@ The following conversions are used: `ToQuantity`, `ToDate`, `ToDateTime`, `ToTim
 
 Note that for `Incompatible` costs, an error annotation is added to the node downstream of this function.
 
+## Generic type inference
 
+When a function is generic, CQL infers the type of the **generic type argument** based on the arguments provided.  This inference is done **statically*.
+
+Note the following constraints, true as of the time of this writing:
+* Generic functions can have only one type argument, **T**;
+* Generic type arguments cannot have constraints applied to them;
+* Users cannot define their own generic functions.
+
+This problem has two variants:
+
+1) Determining whether a set of arguments can match the signature of a generic function by inferring the generic type **T**;
+2) Choosing from a list of overloads which overload, if any, has the cheapest coercion cost.
+
+The first step in signature matching is argument count matching.
+
+Although user defined functions cannot define optional operands, system functions can.  An example is the `Date` function, which can be invoked with 1, 2, or 3 parameters depending on the precision of the date, e.g.:
+```
+Date(2024)
+Date(2024, 3)
+Date(2024, 3, 18)
+```
+For system functions, we only declare how many of the operands are required, so for the `Date` function, we say that at least 1 argument must be specified.
+
+Many functions have an optional `_precision_` operand.  For those functions, 1 (for unary) or 2 (for binary) operands are required with the 2nd or 3rd operand (precision) being optional.
+
+### Matching a generic signature
+
+The algorithm works as follows:
+```
+lowestCost := max(ConversionCost)
+bestCoercion := {}
+for each (argument, operand) do
+   inference := infer_generic(argument.resultTypeSpecifier, operand.operandTypeSpecifier)
+   if (inference is not empty) then
+      replaced := replace_generic_arguments(arguments, operands, inference)
+      totalCost := 0
+      for each r in replaced do
+        totalCost := totalCost + r.Cost
+      end
+      if (totalCost < lowestCost) then
+        lowestCost := totalCost
+        bestCoercion := replaced
+      end
+   end
+end
+```
+
+We go through the argument list one by one, and assume the generic argument **T** is the type of the argument.  With that assumption, we replace the generic type argument **T** in all operands with the argument type, and then compute that coercion cost.  We treat the total cost of binding arguments to operands as the sum of the coercion cost of each argument to its operand.  Thus:
+
+```
+define function Add(x Integer, y Integer): x + y
+```
+
+Calling `Add(1,2)` would have a cost of 2, because binding `1` to `x` and `2` to `y` both have a cost of `ExactMatch` (1).
+
+The final generic type inference is the one which has the lowest total cost.  It is possible that two different inferences for type **T** could result in the same total cost.  When that happens, the result is ambiguous, and the arguments cannot be bound to those operands.  This happens most often with `null` arguments.
+
+### Inferring generic types
+
+We infer the generic type **T** by comparing the argument's type and the operand's type, taking into account whether the argument and operand types are scalar type, List types, or Interval types.
+
+* When the argument is a scalar type and the operand type is **T**, we infer **T** to be the argument type.
+* When the argument is a list type and the operand type is `List<T>`, we infer **T** to be the argument's element type.
+* When the argument is a scalar type and the operand type is a `List<T>`, we recursively infer **T** from the argument type and the operand's element type.
+* When the argument is an interval type and the operand is `Interval<T>`, we recursively infer **T** from the argument's point type and the operand's point type.
+* When the argument is a scalar type and the operand is `Interval<T>`, we recursively infer **T** from the argument's type and the operand's point type.
+
+We specifically do not allow `List<Integer>` to match an operand declared simply as **T**.  We require that the operand be declared as `List<T>`.  Thus, an argument of `List<Integer>` being inferred against `List<T>` would result in **T** being inferred as `Integer`.
+
+In our experimenting, allowing List and Interval types to bind directly to **T** (instead of `List<T>` and `Interval<T>`) causes a lot of specification tests to fail, because we end up with ambiguous signature matches.
+
+### Replacing generic types
+
+Once the inferences are made, we replace generic operand types with their inferred types using the following rules:
+
+Given `T'` to be the inferred type:
+
+* When the operand type is **T**, the operand type is replaced with `T'`
+* When the operand type is `List<T>`, the operand type is replaced with `List<T'>`
+* When the operand type is `Interval<T>`, the operand type is replaced with `Interval<T'>`
+
+### Matching overloaded functions
+
+Consider a function like `ProperIncludes` which has these overloads:
+```
+ProperIncludes(List<T>, T)
+ProperIncludes(List<T>, List<T>)
+ProperIncludes(Interval<T>, T)
+ProperIncludes(Interval<T>, Interval<T>)
+```
