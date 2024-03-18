@@ -191,8 +191,9 @@ The first step is to compute the coercion cost.  Once done, we switch on that co
 * `Subtype`: the result is converted with an `As` node.
 * `Compatible`: the result is converted with an `As` node.
 * `Cast`: the result is converted with an `As` node.
-* `ImplicitToSimpleType`: the result is converted using the `To*` nodes, e.g. `ToDecimal`.  When one does not exist, it is converted with an `As` node.
+* `ImplicitToSimpleType`: the result is converted using the `To*` nodes, e.g. `ToDecimal`.  When one does not exist, it is converted with an `As` node.  The following conversions are used: `ToBoolean`, `ToInteger`, `ToLong`, `ToDecimal`, and `ToString`.
 * `ImplicitToClassType`: the result is converted using the `To*` nodes, e.g. `ToQuantity`.  When one does not exist, it is converted with an `As` node.
+The following conversions are used: `ToQuantity`, `ToDate`, `ToDateTime`, `ToTime`, `ToConcept`, and `ToRatio`.
 * `IntervalPromotion`: a new closed point interval is created whose `low` and `high` values are `expression` converted to `to`'s point type via `As`.
 * `ListDemotion`: the result is a `SingletonFrom` whose operand is `expression`, converted with an `As` node.
 * `IntervalDemotion`: the result is a `Start` whose operand is `expression`, converted with an `As` node.
