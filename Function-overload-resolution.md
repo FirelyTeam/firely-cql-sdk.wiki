@@ -164,3 +164,15 @@ An interval can be promoted if the cost of converting `from` to the point type o
 8.  If `EnableListDemotion` is configured, `from` is an `List` type and can be demoted, return `ListDemotion`, else continue.
 
 A list can be demoted if the cost of converting its element type to `to` is not `Incompatible`.
+
+9.  If `EnableIntervalDemotion` is configured, `from` is an `Interval` type, and `from` can be demoted, return `IntervalDemotion`, else continue.
+
+An interval can be demoted if the cost of converting its point type to `to` is not `Incompatible`.
+
+10.  If `EnableListPromotion` is configured, `to` is a `List` type, and `from` can be promoted, return `ListPromotion`, else continue.
+
+A type can be promoted to a list if the cost of converting `from` to the element type of `to` is not `Incompatible`.
+
+11.  Return `Incompatible`.
+
+If none of the options for coercing `from` to `to` result in success, then `from` cannot be coerced to `to`.
