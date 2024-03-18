@@ -114,6 +114,8 @@ It comes in this order because if `from` is `Interval<Any>` and `to` is `Interva
 
 3.  Check if `from`'s type is a subtype of `to`.  If `true`, return `Subtype`, else continue.
 
+Subtype relationships are established in the model info, and are determined using it.  All types are subtypes of the `System.Any` subtype, regardless of whether the model establishes this or not (e.g., `List<T>` and `Interval<T>` are not declared in models, but are subtypes of `Any`).
+
 4.  Check if `from`'s type is `Any`.  If `true`, return `Compatible`, else continue.
 
 The language from the specification for `Compatible` says this:
