@@ -73,7 +73,7 @@ This function has a signature of:
 
 `CoercionCost GetCoercionCost(Expression from, TypeSpecifier to)`
 
-'from' is as an ELM `Expression` for the argument which we are coercing.  `to` is the type of the operand to which we are coercing the argument.
+`from` is as an ELM `Expression` for the argument which we are coercing.  `to` is the type of the operand to which we are coercing the argument.
 
 For example, in this ELM:
 ```
@@ -176,3 +176,30 @@ A type can be promoted to a list if the cost of converting `from` to the element
 11.  Return `Incompatible`.
 
 If none of the options for coercing `from` to `to` result in success, then `from` cannot be coerced to `to`.
+
+## Coercing
+
+Once the cost of coercion is established, we can determine what the correct transformation from `from` to `to` is.  This is implemented with a function with this signature:
+```C#
+CoercionResult<Expression> Coerce(Expression expression, TypeSpecifier to)
+```
+
+`CoercionResult<T>` is a simple record type that stores the resulting expression, the cost, and provides a `Success` property that checks that cost is not `Incompatible`.
+
+The first step is to compute the coercion cost.  Once done, we switch on that cost as follows:
+
+* `ExactMatch`: the result is `expression`.
+* `Subtype`: the result is converted with an `As` node.
+* `Compatible`: the result is converted with an `As` node.
+* `Cast`: the result is converted with an `As` node.
+* `ImplicitToSimpleType`: the result is converted using the `To*` nodes, e.g. `ToDecimal`.  When one does not exist, it is converted with an `As` node.
+* `ImplicitToClassType`: the result is converted using the `To*` nodes, e.g. `ToQuantity`.  When one does not exist, it is converted with an `As` node.
+* `IntervalPromotion`: a new closed point interval is created whose `low` and `high` values are `expression` converted to `to`'s point type via `As`.
+* `ListDemotion`: the result is a `SingletonFrom` whose operand is `expression`, converted with an `As` node.
+* `IntervalDemotion`: the result is a `Start` whose operand is `expression`, converted with an `As` node.
+* `ListPromotion`: the result is a `ToList` node whose operand is `expression` converted to `to`'s element type with an `As` node.
+* `Incompatible`: the result is `expression`.
+
+Note that for `Incompatible` costs, an error annotation is added to the node downstream of this function.
+
+
