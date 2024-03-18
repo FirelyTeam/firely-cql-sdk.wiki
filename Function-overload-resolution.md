@@ -179,7 +179,6 @@ If none of the options for coercing `from` to `to` result in success, then `from
 
 ## Coercing
 
-Once the cost of coercion is established, we can determine what the correct transformation from `from` to `to` is.  This is implemented with a function with this signature:
 ```C#
 CoercionResult<Expression> Coerce(Expression expression, TypeSpecifier to)
 ```
