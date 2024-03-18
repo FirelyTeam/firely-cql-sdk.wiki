@@ -295,3 +295,13 @@ ProperIncludes(List<T>, List<T>)
 ProperIncludes(Interval<T>, T)
 ProperIncludes(Interval<T>, Interval<T>)
 ```
+
+In order to find the best match, the algorithm works as follows:
+
+1) Try to match the arguments against all of the signatures in the overload
+2) Group the results by their total cost, and order them by cheapest first.
+3) If no match is compatible, pick the first overload and add an error condition ("Could not resolve...")
+4) If the cheapest group has only one match, return that match.
+5) If the cheapest group has more than one match, pick the first match and add an error condition ("Call to operator is ambiguous with: ...")
+
+
