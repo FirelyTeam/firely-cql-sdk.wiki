@@ -8,7 +8,7 @@ These are the public CQL committers meeting notes for 2024.
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
 
-** Notes:**
+**Notes:**
 
 1. Discussed sharing meeting notes publicly. @Evan suggested moving them to the github wiki page
 2. @Ewout introduces the [Sprint board](https://github.com/orgs/FirelyTeam/projects/9) for better collaboration between members and to track work for the September release. Tickets automatically set up to advance the swim lanes based on creating a PR, and merging it.
@@ -29,7 +29,7 @@ These are the public CQL committers meeting notes for 2024.
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
-** Notes:**
+**Notes:**
 
 1. Merging Progress
 * Discussed the progress of the merging from develop/cql-to-elm/develop-2.0
