@@ -3,7 +3,7 @@
 
 ************************************************************************
 
-### 2024‐06-28
+### 2024‐06-28 - CQL CMS Unit Tests, 2.0 Branching Strategy
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
@@ -50,7 +50,7 @@
 
 ************************************************************************
 
-### 2024‐03‐28
+### 2024‐03‐28 - Purpose of Committers Meetings
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
 
