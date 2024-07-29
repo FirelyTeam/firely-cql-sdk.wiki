@@ -3,7 +3,54 @@
 
 ************************************************************************
 
-**Date:** 2024‐03‐28
+### 2024‐06-28
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
+
+**Agenda:**
+
+* Discussion on equality
+* Comparison between date ranges with different precisions (e.g a high precision date range returns null when it is inside a lower precision date range)
+* TemplateId (Observation-heartrate)
+* A strategy for dev-2.0 branch the default, and how to deal with old 1.0 branches
+* Core Unit Tests (how was elm compiled before, using the cql-2-elm compiler, some don't compile)
+* “as” in cql maps to Convert operator, which fails if no conversion is possible, instead of returning a null
+
+**Standup Notes:**
+
+* Paul: worked on CMS CQL tests. Discovered issues that are listed in todays agenda.
+* Evan working on symbol table redesign. Might need help. Ewout will help Evan on the design of the symbol tables + delayed stuff
+* Integrating CqlToElm: a) Copy over the CqlToElm project to 2.0 + tests. b) Refactor the tests to work with 2.0. c) Fix broken tests. 
+* We can either do this before we migerate to 2.0, or we could just jump to 2.0 and start working there.  We start merge CqlToElm to 2.0 next week.
+* Then we will rename the branch to make 2.0 the default (maybe update build pipelines)
+
+**1.0 / 2.0 Branching Strategy:**
+
+* 2.0 has Cross Library queries (Brynn's; implementation only supports cross context definition calls but not function calls)
+* Merge from 1.0 into 2.0
+* Merge CQL-to-ELM branch into 1.0/2.0?
+* Rename develop -> develop-1.0
+* Rename develop-2.0 to main and make that the default
+
+**Decisions:**
+
+* The Equals operator should be Equals(T,T) - with one asterix, there is a mapping from T (CqlTypes) to our internal model types (in this case Firely POCOs), so there might be some complexity and casts there, But otherwise, T should be T.
+* We should not care about supporting very old versions of Cql2Elm, e.g. check the minimum tool versions we support in the generated ELM.
+* Change the IDataRetriever interface to take a Retrieve ELM node instead of passing a subset of the parameters. Then the implementation can implement all fields, like templateID.  Or we create a class that mirrors the ELM node.  To solve the retrieve+templateId, we can then call the validator on the client side and only pass the observations from the bundle that match the profile.
+* We need ICqlOperator.TryConvert<T>(object) instead of Convert<T> for “as”
+* "is" does a strict type equivalence (no conversions involved), "as" does a subset (for which there are explicit conversion operators....we think). 
+* The Equals operator should be Equals(T,T) - with one asterix, there is a mapping from T (CqlTypes) to our internal model types (in this case Firely POCOs), so there might be some complexity and casts there, But otherwise, T should be T.
+* DateTime comparisons (specifically the "more specific range with an less specific inner interval") are made very explicitly to our reading of the spec. We should find the spec language that proves that we currently do it wrong, we should change it. Otherwise, we should report to Zulip and start the discussion there.
+
+**Action Items:**
+
+- [x] @Paul Merge 1.0 → 2.0
+- [x] @Paul Merge cql-to-elm → 2.0
+- [ ] Beyond September: Attempt to change spec for DateTime comparisons (specifically the "more specific range with an less specific inner interval"). Otherwise, we should report to Zulip and start the discussion there.
+
+************************************************************************
+
+### 2024‐03‐28
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
 
