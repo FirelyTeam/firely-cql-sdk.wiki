@@ -1,12 +1,11 @@
-
-
-
+## Notes
+(most recent notes at the top)
 
 ************************************************************************
 
-**Date:** 2024-01-01
+**Date:** 2024‐03‐28
 
-**Attendees:** Paul, Evan, Ewout
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
 
 **Notes:**
 
