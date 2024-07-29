@@ -4,6 +4,27 @@ These are the public CQL committers meeting notes for 2024.
 
 ************************************************************************
 
+## 2024‐07-25 - Introducing Sprints, HEDIS, Status of Merge, Tuples
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
+
+** Notes:**
+
+1. Discussed sharing meeting notes publicly. @Evan suggested moving them to the github wiki page
+2. @Ewout introduces the [Sprint board](https://github.com/orgs/FirelyTeam/projects/9) for better collaboration between members and to track work for the September release. Tickets automatically set up to advance the swim lanes based on creating a PR, and merging it.
+3. @Evan mentions continued challenges in sharing the HEDIS measures publicly. Some strategies are still running past the legal department (e.g. putting obfuscated measures on a public folder)
+4. @Evan mentions the scopes-2.0 branch passes all tests on HEDIS with the new c# cql-to-elm compiler. 
+5. @Paul concerned if CMS measures would still be passing after the merge to develop-2.0 branch
+6. @All lack of communication and collaboration addressed. Duplicate work was done on merging. Agreed to only work on issues on the current sprint board. 
+7. @Paul discusses work on the new C# value tuples. With time being a constraint, advises to only support explicit types when generating C#, and introducing outputting var again after the September release
+
+**Action Items:**
+- [x] @Paul to move meetings from the private Firely Confluence server to this GitHub wiki, and then link back to the wiki
+- [ ] @Evan to run the obfuscated access to HEDIS past legal dept.
+- [x] @Paul create ticket to support vars (see #429)
+
+************************************************************************
+
 ## 2024‐07-11 - 1.0/2.0 Merging Progress, CMS Measures, Unit Test Duplication, Plan September Release
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
