@@ -1,9 +1,10 @@
-## Notes
+These are the public CQL committers meeting notes for 2024.
+
 (most recent notes at the top)
 
 ************************************************************************
 
-### 2024‐06-28 - CQL CMS Unit Tests, 2.0 Branching Strategy
+## 2024‐06-28 - CQL CMS Unit Tests, 2.0 Branching Strategy
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
@@ -50,7 +51,43 @@
 
 ************************************************************************
 
-### 2024‐03‐28 - Purpose of Committers Meetings
+## 2024‐04-11 - Memoization, Lazy Loading, SDK Bug, Parquet Serialization
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak)
+
+**Notes:**
+
+1. Memoization of Methods:
+  * Discussed whether we should memoize output in generated c# methods.
+  * Evan advised against it, citing performance issues due to argument comparisons.
+2. Lazy Loading in C# Files:
+  * Considered the use of Lazy in C# files.
+  * Highlighted that Lazy does not account for changing CQL context.
+  * Consensus: Avoid Lazy when memoization is required.
+3. Unit Tests and Politics:
+  * Getting access to NCQA unit tests are pending - still a sensitive concern
+  * Ongoing discussions around resolving this issue.
+4. SDK Bug Urgency:
+  * Urgent attention requested for an SDK bug.
+  * Validator failure related to circular references (e.g., bidirectional links).
+  * Immediate action needed to address this issue.
+5. Parquet File Serialization vs. JSON for FHIR Resources:
+  * Evan explored Parquet file serialization over JSON for FHIR resources.
+  * Parquet format offers significant performance advantages.
+  * Further investigation required, though not high priority
+6. ExpressionBuilder.Lambda in Unit Tests:
+  * ExpressionBuilder.Lambda frequently used in unit tests.
+  * Suggested dynamically invoking a generated DLL during debugging.
+  * Updated issue to explore this alternative.
+7. FHIR Resources in Apache Parquet Format:
+  * Briefly mentioned the desirability of using [Apache Parquet format](https://en.wikipedia.org/wiki/Apache_Parquet) for FHIR resources.
+  * Noted its superior speed compared to JSON.
+  * To be explored further.
+
+
+************************************************************************
+
+## 2024‐03‐28 - Purpose of Committers Meetings
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
 
