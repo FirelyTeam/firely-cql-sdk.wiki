@@ -4,6 +4,54 @@ These are the public CQL committers meeting notes for 2024.
 
 ************************************************************************
 
+## 2024‐07-11 - 1.0/2.0 Merging Progress, CMS Measures, Unit Test Duplication, Plan September Release
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
+
+** Notes:**
+
+1. Merging Progress
+* Discussed the progress of the merging from develop/cql-to-elm/develop-2.0
+* Evan still working on a separate branch, but wont hold up merging
+
+2. CMS Measures Integration Failing Tests 
+* CMS Measures test results differ because original authors uses the mitre engine. 
+* Need to go through case by case and discuss on Zulip.
+
+3. Unit Tests
+* Unit tests have some duplication between the xml and c# tests
+* Difficult to debug the xml-based ones
+
+4. Bug - List of ValueSet flattening
+* Flattening a List of ValueSet somehow becomes a List of Code
+```
+Flatten({ "value set", "value set 2"}
+define function f(codes List<Code>)
+```
+
+5. Tuple Types
+* Discussed issues with current tuple implementation
+
+6. CQL Lab
+* CQL Lab is no longer available online
+* See if possible to get the source code for CQLLab from the develor that worked for Evan
+
+7. September Release
+* Fix HEDIS on 2.0 (1.0 already supported it)
+* eCQM Support
+* Fix tuples
+
+**Action Items:**
+
+* @Paul make sure the teh xml tests are removed from the core tests because they are in the cqltoelmtests too
+* @Rich has a way to extract and run the cql from the xml files. Also we need to run these tests through cql-to-elm on c# and java tooling. Discuss in a meeting
+* @Evan to review Pauls' mega PR for merging into develop-2.0, then merge cql-to-elm into scopes branch, then merge scopes branch into develop-2.0
+* @Evan to continie work on scopes
+* @Evan to port HEDIS tests to develop-2.0
+
+
+************************************************************************
+
 ## 2024‐06-28 - CQL CMS Unit Tests, 2.0 Branching Strategy
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
