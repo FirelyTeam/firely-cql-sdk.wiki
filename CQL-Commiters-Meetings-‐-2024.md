@@ -1,6 +1,11 @@
-Attendees: Evan, Ewout, Paul
 
-Notes:
+***
+
+**Date:** 2024-01-01
+
+**Attendees:** Paul, Evan, Ewout
+
+**Notes:**
 
 Need for regular meetings - must be short. 8am EST suitable. Every 2 weeks.
 
@@ -17,6 +22,3 @@ Respect signature if it is in the elm file
 cql to elm pick same overload
 
 deprecate the ExpressionBuilder.Lambda from the public api. The delegate visitor mutates the expressions and sometimes the delegates produces different outcomes. Also impossible to debug.
-
-
-
