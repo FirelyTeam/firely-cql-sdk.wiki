@@ -17,9 +17,30 @@ These are the public CQL committers meeting notes for 2024.
     1. Moving the Integration Test Runner from its own private repo to the CQL SDK repo.<br>
        Reasons: Easier to debug; saves time during development<br>
        Sub Modules?
+    1. Dealing with the xxxSpecified fields
 3. Open Forum
 
 **Notes:**
+
+```
+1. Standup
+1.1. Work Done Last Week
+    Paul: Investigated which PR caused integration test pass rate to decrease
+    Rich: - 
+    Ewout: Fixed forward function reference in ExpressionBuilderContext. Extensible pre-processor has significant benefits to remove duplication from the     ExpressionBuilder. Evan: Mindfulness on system type specified
+    Evan: Showed demo on the Visual Studio CQL Project Template
+
+1.2. Blockers
+
+1.3. Planned Work Next Week
+
+2. Discussion Topics 
+
+2.1. 
+
+2.2. 
+```
+
 
 
 ************************************************************************
