@@ -1,20 +1,23 @@
 These are the public CQL committers meeting notes for 2024.
 
-(most recent notes at the top)
+(most recent notes at the top, template available at the bottom)
 
 ************************************************************************
 
-## 2024‐07-25 - Introducing Sprints, HEDIS, Status of Merge, Tuples
+## 2024‐08-01 - Value Tuples, Integration Tests 
 
-**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
 **Agenda:**
-1. What have you been working on last week
-2. Blockers
-3. What will you work on next week
-4. Topics to Discuss
-    4.1. Moving the Integration Test Runner from its own private repo to the CQL SDK repo. Reasons: Easier to debug; saves time during development
-5. Open Forum
+1. Standup
+    1. Work done last week
+    2. Blockers
+    3. Work planned next week
+2. Planned Topics
+    1. Moving the Integration Test Runner from its own private repo to the CQL SDK repo.<br>
+       Reasons: Easier to debug; saves time during development<br>
+       Sub Modules?
+3. Open Forum
 
 **Notes:**
 
@@ -194,3 +197,23 @@ Respect signature if it is in the elm file
 cql to elm pick same overload
 
 deprecate the ExpressionBuilder.Lambda from the public api. The delegate visitor mutates the expressions and sometimes the delegates produces different outcomes. Also impossible to debug.
+
+
+************************************************************************
+TEMPLATE BELOW (Copy/Paste when creating new meeting note)
+
+## 2024‐{mm-dd} - {Short Description}
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely) {Modify as Necessary}
+
+**Agenda:**
+1. Standup
+    1. Work done last week
+    1. Blockers
+    1. Work planned next week
+1. Planned Topics
+    1. {Modify as Necessary}
+1. Open Forum
+
+**Notes:**
+{Notes}
