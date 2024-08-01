@@ -34,8 +34,7 @@ These are the public CQL committers meeting notes for 2024.
     Ewout: The forward function reference PR is awaiting review from Evan
     Paul: Awaiting fix for json serializer
 
-1.3. Planned Work Next Week
-    
+1.3. Planned Work Next Week 
 
 2. Discussion Topics 
 
