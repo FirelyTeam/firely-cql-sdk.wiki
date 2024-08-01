@@ -27,19 +27,29 @@ These are the public CQL committers meeting notes for 2024.
 1.1. Work Done Last Week
     Paul: Investigated which PR caused integration test pass rate to decrease
     Rich: - 
-    Ewout: Fixed forward function reference in ExpressionBuilderContext. Extensible pre-processor has significant benefits to remove duplication from the     ExpressionBuilder. Evan: Mindfulness on system type specified
+    Ewout: Fixed forward function reference in ExpressionBuilderContext. Extensible pre-processor has significant benefits to remove duplication from the ExpressionBuilder. Evan: Mindfulness on system type specified. 
     Evan: Showed demo on the Visual Studio CQL Project Template
 
 1.2. Blockers
+    Ewout: The forward function reference PR is awaiting review from Evan
+    Paul: Awaiting fix for json serializer
 
 1.3. Planned Work Next Week
+    
 
 2. Discussion Topics 
 
-2.1. 
+2.1. Integration Test Runner Code
+Investigate git sub modules, and if it is too much work, just copy the repo into cql sdk repo
 
-2.2. 
+2.2. Dealing with the xxxSpecified fields
+Ewout: Some fields for nullables have x and xSpecified in xml, but not in json) So for JSON xSpecified doesnt exist. On JSON Serialization, not serialize if xSpecified is false, but if x is not default, then Debug.Fail("") and Log if possible.
+
 ```
+
+3. Open Discussion
+
+Evan: HEDIS measures agreement must signed between NCQA & Firely (Michelle / Gert-Jan)
 
 
 
