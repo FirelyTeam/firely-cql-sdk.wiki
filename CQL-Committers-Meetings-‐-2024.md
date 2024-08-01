@@ -8,6 +8,23 @@ These are the public CQL committers meeting notes for 2024.
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
 
+**Agenda:**
+1. What have you been working on last week
+2. Blockers
+3. What will you work on next week
+4. Topics to Discuss
+    4.1. Moving the Integration Test Runner from its own private repo to the CQL SDK repo. Reasons: Easier to debug; saves time during development
+5. Open Forum
+
+**Notes:**
+
+
+************************************************************************
+
+## 2024‐07-25 - Introducing Sprints, HEDIS, Status of Merge, Tuples
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer)
+
 **Notes:**
 
 1. Discussed sharing meeting notes publicly. @Evan suggested moving them to the github wiki page
