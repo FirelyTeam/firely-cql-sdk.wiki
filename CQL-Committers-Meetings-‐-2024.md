@@ -13,12 +13,28 @@ These are the public CQL committers meeting notes for 2024.
     1. Work planned next week
 1. Planned Topics
     1. One issue per PR
+    1. Submodules feedback
     1. PR Approval only after demo projects can rebuild and integration tests pass. Can only be done in local environment
     1. Java Tooling needed in build pipeline
 1. Open Forum
 
 **Notes:**
-{Notes}
+
+```
+1. Standup
+1.1. Work done last week
+
+1.2 Blockers
+
+1.3 Work planned next week
+
+2. Planned Topics
+2.1. One issue per PR
+2.2. Submodules feedback
+2.3. PR Approval workflow
+2.4. Java Tooling needed in build pipeline
+
+```
 
 ************************************************************************
 
