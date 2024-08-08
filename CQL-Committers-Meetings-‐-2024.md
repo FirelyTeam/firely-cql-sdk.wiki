@@ -11,22 +11,32 @@ These are the public CQL committers meeting notes for 2024.
 ```
 1. Standup
 1.1. Work done last week
+Paul - Submodules
+Paul - Get demo projects to build
+Evan - Visual Studio CQL Project support - Only needed to include a Nuget package with a props file with targets
 
 1.2 Blockers
+none
 
 1.3 Work planned next week
+Paul - Update DateTime offset bug
+Evan - Visual Studio CQL Project support - Only needed to include a Nuget package with a props file with targets
 
 2. Planned Topics
 2.1. One issue per PR
 2.2. Submodules feedback
 2.3. PR Approval workflow
+ * Manually rebuild demo projects until we can split the stages (cql-elm and elm-c#)
 2.4. Java Tooling needed in build pipeline
  * Suggested to keep the ELM in the repo, so Java Tooling not needed (LibrarySets\xx\Elm\*.json)
  * Only when the Java ELM tooling version is updated, will there be a manual PR to regenerate the ELM 
  * Need new build configurations in the project to select cql-to-elm and elm-to-csharp or both
+ * No need for Docker build anymore
 
 3. Open Forum
-
+* Look if Java tooling can be upgraded to 3.11 (Create issue @Rich)
+* Evan - Need vsix for code syntax highlighting (free/paid?) will discuss when picking up 
+* Focus on functional features / bugs and leave devops tasks for now
 ```
 
 ************************************************************************
