@@ -2,6 +2,24 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
+## 2024‐08-08 - {Short Description}
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
+
+**Agenda:**
+1. Standup
+    1. Work done last week
+    1. Blockers
+    1. Work planned next week
+1. Planned Topics
+    1. One issue per PR
+    1. PR Approval only after demo projects can rebuild and integration tests pass. Can only be done in local environment
+    1. Java Tooling needed in build pipeline
+1. Open Forum
+
+**Notes:**
+{Notes}
+
 ************************************************************************
 
 ## 2024‐08-01 - Value Tuples, Integration Tests 
@@ -234,7 +252,7 @@ TEMPLATE BELOW (Copy/Paste when creating new meeting note)
 
 ## 2024‐{mm-dd} - {Short Description}
 
-**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely) {Modify as Necessary}
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely) {Modify as Needed}
 
 **Agenda:**
 1. Standup
