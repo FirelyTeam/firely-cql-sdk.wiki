@@ -21,6 +21,9 @@ These are the public CQL committers meeting notes for 2024.
 2.2. Submodules feedback
 2.3. PR Approval workflow
 2.4. Java Tooling needed in build pipeline
+ * Suggested to keep the ELM in the repo, so Java Tooling not needed (LibrarySets\xx\Elm\*.json)
+ * Only when the Java ELM tooling version is updated, will there be a manual PR to regenerate the ELM 
+ * Need new build configurations in the project to select cql-to-elm and elm-to-csharp or both
 
 3. Open Forum
 
