@@ -37,6 +37,8 @@ Evan - Visual Studio CQL Project support - Only needed to include a Nuget packag
 * Look if Java tooling can be upgraded to 3.11 (Create issue @Rich)
 * Evan - Need vsix for code syntax highlighting (free/paid?) will discuss when picking up 
 * Focus on functional features / bugs and leave devops tasks for now
+* Reordered and reprioritized some of the backlog items
+
 ```
 
 ************************************************************************
