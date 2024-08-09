@@ -2,7 +2,7 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
-## 2024‐08-08 - {Short Description}
+## 2024‐08-08 - Submodules, Demo project workflow
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
 
