@@ -25,6 +25,8 @@ Evan - Visual Studio CQL Project support - Only needed to include a Nuget packag
 2. Planned Topics
 2.1. One issue per PR
 2.2. Submodules feedback
+ * Paul introduced a submodule in issue [#440](https://github.com/FirelyTeam/firely-cql-sdk/issues/440).
+   The latest Visual Studio automatically clones the submodule after the main repo is cloned. (Just give it a few seconds)
 2.3. PR Approval workflow
  * Manually rebuild demo projects until we can split the stages (cql-elm and elm-c#)
 2.4. Java Tooling needed in build pipeline
