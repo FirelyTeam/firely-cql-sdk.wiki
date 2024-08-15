@@ -12,6 +12,7 @@ These are the public CQL committers meeting notes for 2024.
 1. Standup
 1.1. Work done last week
 Paul - Integration Runner in build pipeline
+Rich - Checked Java Tooling upgrade, but caused issues with our code, will get back to this after September release
 
 1.2 Blockers
 
@@ -20,7 +21,6 @@ Paul - Release another alpha release for version 2.0 so Firely Server can use it
 
 2. Planned Topics
 2.1. Paul - Integration Tests Running
-2.2. Issues with our code after running the Java tooling on 3.11, will get back to this after September release
 
 3. Open Forum
 
