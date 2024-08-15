@@ -2,6 +2,27 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
+## 2024‐08-15 - Integration Test Running
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely) {Modify as Needed}
+
+**Notes:**
+
+```
+1. Standup
+1.1. Work done last week
+
+1.2 Blockers
+
+1.3 Work planned next week
+
+2. Planned Topics
+2.1. Paul - Integration Tests Running
+
+3. Open Forum
+
+```
+
 ## 2024‐08-08 - Submodules, Demo project workflow
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
