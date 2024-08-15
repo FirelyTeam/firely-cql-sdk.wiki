@@ -4,7 +4,7 @@ These are the public CQL committers meeting notes for 2024.
 
 ## 2024‐08-15 - Integration Test Running
 
-**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely) {Modify as Needed}
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
 
 **Notes:**
 
@@ -296,7 +296,7 @@ TEMPLATE BELOW (Copy/Paste when creating new meeting note)
 
 ## 2024‐{mm-dd} - {Short Description}
 
-**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely) {Modify as Needed}
+**Attendees:** {Modify as Needed} [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
 **Notes:**
 
