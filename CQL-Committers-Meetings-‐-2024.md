@@ -4,20 +4,23 @@ These are the public CQL committers meeting notes for 2024.
 
 ## 2024‐08-15 - Integration Test Running
 
-**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak)
 
 **Notes:**
 
 ```
 1. Standup
 1.1. Work done last week
+Paul - Integration Runner in build pipeline
 
 1.2 Blockers
 
 1.3 Work planned next week
+Paul - Release another alpha release for version 2.0 so Firely Server can use it
 
 2. Planned Topics
 2.1. Paul - Integration Tests Running
+2.2. Issues with our code after running the Java tooling on 3.11, will get back to this after September release
 
 3. Open Forum
 
