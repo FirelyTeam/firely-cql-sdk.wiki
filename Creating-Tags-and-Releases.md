@@ -5,6 +5,8 @@ Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead,
 ## Before You Start
 * Before you start, ensure all PR's are merged to the current development branch (`develop-2.0` at the time of writing this page)
 * You will need permissions to create Tags and Releases
+* Check that there are no version requirements above what is currently in Firely Server e.g. 
+    * `Vonk.Server -> Vonk.Plugin.Cql -> Hl7.Cql.Packaging 2.0.1-alpha -> [Hl7.Cql.CodeGeneration.NET](http://hl7.cql.codegeneration.net/) 2.0.1-alpha -> Microsoft.CodeAnalysis.CSharp (>= 4.10.0)` Here `Hl7.Cql.CodeGeneration.NET` requires `Microsoft.CodeAnalysis.CSharp` >= 4.10.0, but Firely Server was still on 4.9.0 in this particular case!
 
 ## Update Version
 To update the version in the .NET assemblies
