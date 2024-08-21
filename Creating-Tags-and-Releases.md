@@ -30,5 +30,36 @@ To update the version in the .NET assemblies
 
 1. You have to rebuild the entire solution, which includes the demo projects. This will also update the `[System.CodeDom.Compiler.GeneratedCode(".NET Code Generation", "2.0.1.0")]` attribute version in the C# generated code. See example PR [472](https://github.com/FirelyTeam/firely-cql-sdk/pull/472/files).  (Do not use separate PR's for these steps, the two example PR's was by mistake)
 
+1. Commit the branch and pull it.
+
+## Tagging 
+The next step is to tag a commit with a version number. After completing the steps above, continue as follows:
+
+1. Find the commit version that you want the new release on.
+
+1. On your local environment open a command prompt in your folder containing the repo, then run these commands (replace the {tags}):
+
+    1. Optional: To check the current list of tags in the repo 
+    ```cmd
+    git tag --list 
+    ```
+    1. Create a new tag for a specific commit id, and with an optional message
+    ```cmd
+    git tag -a v2.0.1-alpha {commit-id}  -m "{message here}"
+    ```
+    1. Push the new tag to the remote repo. You will need permissions for this.
+    ```cmd
+    git push origin v2.0.1-alpha
+    ```
+
+## Releasing
+After pushing the new tag from above, manually create a release for it:
+
+1. In GitHub, go to [Tags](https://github.com/FirelyTeam/firely-cql-sdk/tags),  click `...` on the tag you're interested to release and click `Create Release`
+
+1. Wait for [pipeline](https://dev.azure.com/firely/firely-net-sdk/_build?definitionId=143&_a=summary) to complete, note you may have to manually click `Approve` on the last `Deploy packages to Nuget` step
+
+1. A few minutes may pass before the Nuget package is visible.
+
 ## References
 * Creating Releases for [firely-net-sdk](https://github.com/FirelyTeam/firely-net-sdk/wiki/How-to-create-a-new-release#create-release), which is a useful guide to a more complete process, and includes steps for adding manual release notes.
