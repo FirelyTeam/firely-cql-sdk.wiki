@@ -2,6 +2,28 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
+## 2024‐08-22 - {Short Description}
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
+
+**Notes:**
+
+```
+1. Standup
+1.1. Work done last week
+* Paul - Released CQL SDK 2.0.1-alpha. New bug found: [477 Missing cqlOptions extension in the generated Library resource](https://github.com/FirelyTeam/firely-cql-sdk/issues/477)
+
+1.2 Blockers
+
+1.3 Work planned next week
+
+2. Planned Topics
+
+
+3. Open Forum
+
+```
+
 ## 2024‐08-15 - Integration Test Running
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak)
