@@ -11,7 +11,7 @@ These are the public CQL committers meeting notes for 2024.
 ```
 1. Standup
 1.1. Work done last week
-* Paul - Released CQL SDK 2.0.1-alpha. New bug found: [477 Missing cqlOptions extension in the generated Library resource](https://github.com/FirelyTeam/firely-cql-sdk/issues/477)
+* Paul - Released CQL SDK 2.0.1-alpha. New bug found: linked below
 
 1.2 Blockers
 
@@ -23,6 +23,8 @@ These are the public CQL committers meeting notes for 2024.
 3. Open Forum
 
 ```
+
+[Bug 477 Missing cqlOptions extension in the generated Library resource](https://github.com/FirelyTeam/firely-cql-sdk/issues/477)
 
 ## 2024‐08-15 - Integration Test Running
 
