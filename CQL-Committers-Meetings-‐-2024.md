@@ -36,7 +36,6 @@ These are the public CQL committers meeting notes for 2024.
 * Worth having .slnf files in the repo, or should they be removed?
 
 3. Open Forum
-* Increased complexity 
 * FHIRHelpers not working on 397-3 branch. ResultTypeSpecifier not fixed properly in ElmPreProcessor.
    Not finding issue Where string -> Convert to FhirUri -> FhirHelpers.ToString(FhirUri)
 * Isolate 397-4 from the current PR and wait for Ewout to return to look at 397-3 
@@ -46,6 +45,7 @@ These are the public CQL committers meeting notes for 2024.
 * ELM is expected to always be including CQL in public
 * For Visual Studio template, the ELM, and possibly the generated C# must go to an obj folder
 * Focus on fixing QICore
+* Talk around the dev experience on the cql sdk repo - currently very cumbersome 
 
 ```
 
