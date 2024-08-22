@@ -6,28 +6,30 @@ These are the public CQL committers meeting notes for 2024.
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
 
+
+**Links used in Notes:**
+* [PR 468- 397 fix forward references in expressionbuilder 3](https://github.com/FirelyTeam/firely-cql-sdk/pull/468)
+* [Bug 477 - Missing cqlOptions extension in the generated Library resource](https://github.com/FirelyTeam/firely-cql-sdk/issues/477)
+* [New Wiki Page - Creating Tags and Releases](https://github.com/FirelyTeam/firely-cql-sdk/wiki/Creating-Tags-and-Releases)
+
 **Notes:**
 
 ```
 1. Standup
 1.1. Work done last week
-* Paul - Released CQL SDK 2.0.1-alpha but new bug #477 found(linked below)
-* Paul - Added wiki page on creating tags and releases (linked below)
+* Paul - Released CQL SDK 2.0.1-alpha but new bug #477 found (linked above)
+* Paul - Added wiki page on creating tags and releases (linked above)
+* Paul - Added Ewout's previous work in PR #468 (linked above)
 
 1.2 Blockers
 
 1.3 Work planned next week
 
 2. Planned Topics
-* Paul - PR's take to long to review and pile up
 
 3. Open Forum
 
 ```
-
-Links
-* [Bug 477 - Missing cqlOptions extension in the generated Library resource](https://github.com/FirelyTeam/firely-cql-sdk/issues/477)
-* [New Wiki Page - Creating Tags and Releases](https://github.com/FirelyTeam/firely-cql-sdk/wiki/Creating-Tags-and-Releases)
 
 ## 2024‐08-15 - Integration Test Running
 
