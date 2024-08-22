@@ -2,7 +2,7 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
-## 2024‐08-22 - {Short Description}
+## 2024‐08-22 - Fix Forward References, Testing in Build Pipeline
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Rich](https://github.com/richfirely)
 
@@ -45,7 +45,7 @@ These are the public CQL committers meeting notes for 2024.
 * ELM is expected to always be including CQL in public
 * For Visual Studio template, the ELM, and possibly the generated C# must go to an obj folder
 * Focus on fixing QICore
-* Talk around the dev experience on the cql sdk repo - currently very cumbersome 
+* Talk around the dev experience on the cql sdk repo - currently very cumbersome , especially there are private testing repos involved (HEDIS & CMS). Maybe in the future have standard measures that must be compilable instead of the private ones. 
 
 ```
 
