@@ -19,14 +19,15 @@ These are the public CQL committers meeting notes for 2024.
 1.3 Work planned next week
 
 2. Planned Topics
-Paul - PR's take to long to review and pile up
+* Paul - PR's take to long to review and pile up
 
 3. Open Forum
 
 ```
 
-[Bug 477 - Missing cqlOptions extension in the generated Library resource](https://github.com/FirelyTeam/firely-cql-sdk/issues/477)
-[New Wiki Page - Creating Tags and Releases](https://github.com/FirelyTeam/firely-cql-sdk/wiki/Creating-Tags-and-Releases)
+Links
+* [Bug 477 - Missing cqlOptions extension in the generated Library resource](https://github.com/FirelyTeam/firely-cql-sdk/issues/477)
+* [New Wiki Page - Creating Tags and Releases](https://github.com/FirelyTeam/firely-cql-sdk/wiki/Creating-Tags-and-Releases)
 
 ## 2024‐08-15 - Integration Test Running
 
