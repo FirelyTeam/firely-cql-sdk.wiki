@@ -40,6 +40,12 @@ These are the public CQL committers meeting notes for 2024.
 * FHIRHelpers not working on 397-3 branch. ResultTypeSpecifier not fixed properly in ElmPreProcessor.
    Not finding issue Where string -> Convert to FhirUri -> FhirHelpers.ToString(FhirUri)
 * Isolate 397-4 from the current PR and wait for Ewout to return to look at 397-3 
+* Build Pipeline beyond September
+  - Integration Build Pipeline should have Java / C# Tooling in a non-blocking manner
+  - QICore model translation issues
+* ELM is expected to always be including CQL in public
+* For Visual Studio template, the ELM, and possibly the generated C# must go to an obj folder
+* Focus on fixing QICore
 
 ```
 
