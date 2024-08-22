@@ -31,7 +31,9 @@ These are the public CQL committers meeting notes for 2024.
   - Release 2.0.2-alpha and test in Firely Server
 
 2. Planned Topics
+* History of the three 397 branches
 * Addressing not enough unit tests (and demo projects in build pipeline)
+* Worth having .slnf files in the repo, or should they be removed?
 
 3. Open Forum
 
