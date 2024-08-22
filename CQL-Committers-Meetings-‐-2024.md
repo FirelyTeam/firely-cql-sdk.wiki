@@ -19,7 +19,7 @@ These are the public CQL committers meeting notes for 2024.
 1.3 Work planned next week
 
 2. Planned Topics
-
+Paul - PR's take to long to review and pile up
 
 3. Open Forum
 
