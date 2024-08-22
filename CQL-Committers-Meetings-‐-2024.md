@@ -45,7 +45,7 @@ These are the public CQL committers meeting notes for 2024.
 * ELM is expected to always be including CQL in public
 * For Visual Studio template, the ELM, and possibly the generated C# must go to an obj folder
 * Focus on fixing QICore
-* Talk around the dev experience on the cql sdk repo - currently very cumbersome , especially there are private testing repos involved (HEDIS & CMS). Maybe in the future have standard measures that must be compilable instead of the private ones. 
+* Talk around the dev experience on the cql sdk repo - currently very cumbersome , especially there are private testing repos involved (HEDIS & CMS). Maybe in the future have standard measures that must be compilable instead of the private ones. Eventually breaking tests in private repo must become a public unit test.
 
 ```
 
