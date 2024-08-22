@@ -31,6 +31,7 @@ These are the public CQL committers meeting notes for 2024.
   - Release 2.0.2-alpha and test in Firely Server
 
 2. Planned Topics
+* Addressing not enough unit tests (and demo projects in build pipeline)
 
 3. Open Forum
 
