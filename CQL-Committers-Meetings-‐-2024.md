@@ -25,8 +25,9 @@ These are the public CQL committers meeting notes for 2024.
 1.2 Blockers
 
 1.3 Work planned next week
+* Evan
+  - Continue work on PR #468 on another branch/PR
 * Paul
-  - Continue work on PR #468
   - Fix Bug #477
   - Release 2.0.2-alpha and test in Firely Server
 
