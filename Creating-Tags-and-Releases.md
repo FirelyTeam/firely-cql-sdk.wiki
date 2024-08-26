@@ -7,13 +7,14 @@ Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead,
 * You will need permissions to create Tags and Releases
 
 ## Update Version
-To update the version in the .NET assemblies
+To update the version in the .NET assemblies follow these steps.
+Refer to this example issue [478](https://github.com/FirelyTeam/firely-cql-sdk/issues/478) and PR [482](https://github.com/FirelyTeam/firely-cql-sdk/pull/482)
 
-1. Start by creating an issue on the backlog. Some previous examples: [463 - Update version to 2.0.1-alpha](https://github.com/FirelyTeam/firely-cql-sdk/issues/463)
+1. Start by creating an issue on the backlog.
 
 1. Check out the latest repo and create a branch
 
-1. Open all the `*.props` files, and update the `VersionPrefix` and `VersionSuffix` properties. See example PR: [467](https://github.com/FirelyTeam/firely-cql-sdk/pull/467/files)
+1. Open all the `*.props` files, and update the `VersionPrefix` and `VersionSuffix` properties.
 
     **Semantic Versioning Guideline**:
 
@@ -28,7 +29,7 @@ To update the version in the .NET assemblies
     * `rc` (release candidate) is when features are completed and stable, for final testing before a official release
     * `<leave blank>` (official release) is when there are no major bugs left and reliable enough for public use 
 
-1. You have to rebuild the entire solution, which includes the demo projects. This will also update the `[System.CodeDom.Compiler.GeneratedCode(".NET Code Generation", "2.0.1.0")]` attribute version in the C# generated code. See example PR [472](https://github.com/FirelyTeam/firely-cql-sdk/pull/472/files).  (Do not use separate PR's for these steps, the two example PR's was by mistake)
+1. You have to rebuild the entire solution, which includes the demo projects. This will also update the `[System.CodeDom.Compiler.GeneratedCode(".NET Code Generation", "2.0.1.0")]` attribute version in the C# generated code.
 
 1. Commit the branch and pull it.
 
