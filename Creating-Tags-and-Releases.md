@@ -8,7 +8,7 @@ Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead,
 
 ## Update Version
 To update the version in the .NET assemblies follow these steps.
-Refer to this example issue [478](https://github.com/FirelyTeam/firely-cql-sdk/issues/478) and PR [482](https://github.com/FirelyTeam/firely-cql-sdk/pull/482)
+Refer to this example issue [478](https://github.com/FirelyTeam/firely-cql-sdk/issues/478) and PR [482](https://github.com/FirelyTeam/firely-cql-sdk/pull/482) which upgrades to `2.0.2-alpha`.
 
 1. Start by creating an issue on the backlog.
 
@@ -29,7 +29,7 @@ Refer to this example issue [478](https://github.com/FirelyTeam/firely-cql-sdk/i
     * `rc` (release candidate) is when features are completed and stable, for final testing before a official release
     * `<leave blank>` (official release) is when there are no major bugs left and reliable enough for public use 
 
-1. You have to rebuild the entire solution, which includes the demo projects. This will also update the `[System.CodeDom.Compiler.GeneratedCode(".NET Code Generation", "2.0.1.0")]` attribute version in the C# generated code.
+1. You have to rebuild the entire solution, which includes the demo projects. This will also update the `[System.CodeDom.Compiler.GeneratedCode(".NET Code Generation", "2.0.2.0")]` attribute version in the C# generated code.
 
 1. Commit the branch and pull it.
 
@@ -46,11 +46,11 @@ The next step is to tag a commit with a version number. After completing the ste
     ```
     1. Create a new tag for a specific commit id, and with an optional message
     ```cmd
-    git tag -a v2.0.1-alpha {commit-id}  -m "{message here}"
+    git tag -a v2.0.2-alpha {commit-id}  -m "{message here}"
     ```
     1. Push the new tag to the remote repo. You will need permissions for this.
     ```cmd
-    git push origin v2.0.1-alpha
+    git push origin v2.0.2-alpha
     ```
 
 ## Releasing
