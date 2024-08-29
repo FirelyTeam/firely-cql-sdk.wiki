@@ -34,6 +34,7 @@ Ewout - Function signatures not always available. Discussed pre-processor and th
 2.3. Kudos from Ewout - Communication of Slack sufficient when a team member goes away on holiday to catch up :)
 
 3. Open Forum
+Rich - to create tickets on the board for HEDIS testing
 
 ```
 
