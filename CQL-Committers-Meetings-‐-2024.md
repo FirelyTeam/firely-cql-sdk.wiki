@@ -10,6 +10,9 @@ These are the public CQL committers meeting notes for 2024.
 ```
 1. Standup
 1.1. Work done last week
+Paul - Fix 477 - A Library resource should have cqlOptions extension which references the contained Parameters resource
+Paul - Fix 56 - Check that Age/AgeAt is implemented and added tests
+Paul - Fix 495 - Fix safe casting from Base to Derived type 
 
 1.2 Blockers
 
