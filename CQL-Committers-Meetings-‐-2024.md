@@ -1,7 +1,7 @@
 These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
-## 2024‐08-29 - {Short Description}
+## 2024‐08-29 - Final Sprint before September 2024 WGM
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
