@@ -10,9 +10,19 @@ These are the public CQL committers meeting notes for 2024.
 ```
 1. Standup
 1.1. Work done last week
+Paul - Split build cql to elm into separate build configuration
 Paul - Fix 477 - A Library resource should have cqlOptions extension which references the contained Parameters resource
 Paul - Fix 56 - Check that Age/AgeAt is implemented and added tests
-Paul - Fix 495 - Fix safe casting from Base to Derived type 
+Paul - Fix 495 - Fix safe casting from Base to Derived type (fix HEDIS C#)
+Paul - Fix 489 - Fix equivalence between CQL Concept
+Rich - Introduce HEDIS Submodule, should be included to build elm to c# on every build
+Evan - Fix 466 - Conversion mapping updated
+Evan - Expression Builder Forward References on 4th branch
+Evan - Fix edge cases for variable naming (e.g using reserved c# keyword as variable)
+Evan - Build tool testing
+Ewout - Reviewing 4th branch for Expression Builder Forward References PR 397
+Ewout - Choice types currently represented by object type, fix by adding cast from object to parameter type. (Potentially use the ChangeType method with the new safeUpcastAllowed parameter in PR 496)
+Ewout - Function signatures not always available
 
 1.2 Blockers
 
@@ -20,6 +30,8 @@ Paul - Fix 495 - Fix safe casting from Base to Derived type
 
 2. Planned Topics
 2.1. Prioritizing remaining work
+2.2. Expression Builder Forward References - branch 3 and 4
+
 
 3. Open Forum
 
