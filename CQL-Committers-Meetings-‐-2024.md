@@ -3,7 +3,7 @@ These are the public CQL committers meeting notes for 2024.
 (most recent notes at the top, template available at the bottom)
 ## 2024‐08-29 - {Short Description}
 
-**Attendees:** {Modify as Needed} [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
 **Notes:**
 
@@ -22,7 +22,7 @@ Evan - Fix edge cases for variable naming (e.g using reserved c# keyword as vari
 Evan - Build tool testing
 Ewout - Reviewing 4th branch for Expression Builder Forward References PR 397
 Ewout - Choice types currently represented by object type, fix by adding cast from object to parameter type. (Potentially use the ChangeType method with the new safeUpcastAllowed parameter in PR 496)
-Ewout - Function signatures not always available
+Ewout - Function signatures not always available. Discussed pre-processor and that some previous expression building code could become redundant.
 
 1.2 Blockers
 
@@ -30,8 +30,8 @@ Ewout - Function signatures not always available
 
 2. Planned Topics
 2.1. Prioritizing remaining work
-2.2. Expression Builder Forward References - branch 3 and 4
-
+2.2. Ewout - Expression Builder Forward References - branch 3 and 4 - Still work in progress 
+2.3. Kudos from Ewout - Communication of Slack sufficient when a team member goes away on holiday to catch up :)
 
 3. Open Forum
 
