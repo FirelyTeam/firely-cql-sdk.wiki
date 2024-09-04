@@ -58,6 +58,10 @@ After pushing the new tag from above, manually create a release for it:
 
 1. In GitHub, go to [Tags](https://github.com/FirelyTeam/firely-cql-sdk/tags),  click `...` on the tag you're interested to release and click `Create Release`
 
+1. Click the `Generate Release Notes` button, and add additional comments as necessary
+
+1. For Pre-Release releases, tick the checkbox for `Pre-release`
+
 1. Wait for [pipeline](https://dev.azure.com/firely/firely-net-sdk/_build?definitionId=143&_a=summary) to complete, note you may have to manually click `Approve` on the last `Deploy packages to Nuget` step
 
 1. A few minutes may pass before the Nuget package is visible.
