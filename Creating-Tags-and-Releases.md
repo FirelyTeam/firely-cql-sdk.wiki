@@ -31,9 +31,10 @@ Refer to this example issue [478](https://github.com/FirelyTeam/firely-cql-sdk/i
 
 1. You have to rebuild the entire solution, which includes the demo projects. This will also update the `[System.CodeDom.Compiler.GeneratedCode(".NET Code Generation", "2.0.2.0")]` attribute version in the C# generated code.
 
-1. Commit the branch and pull it.
+1. Commit the branch and pull and merge it. Important: You cannot deploy Releases from a Pull Request itself.
 
 ## Tagging 
+
 The next step is to tag a commit with a version number. After completing the steps above, continue as follows:
 
 1. Find the commit version that you want the new release on.
