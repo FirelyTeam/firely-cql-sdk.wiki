@@ -23,7 +23,7 @@ Evan - Helping ncqa team get up to speed with cql. Model cql in terms of itself.
 2.1. Should be included for September WGM
 - [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/368 )
 - [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/82)
-- [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/314)
+- [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/131)
 - [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/438)
 - [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/499)
 2.2. Build Process in local Development
