@@ -11,6 +11,9 @@ These are the public CQL committers meeting notes for 2024.
 ```
 1. Standup
 1.1. Work done last week
+Paul - HEDIS cql compilers, some unit tests failing, working on it (ICqlOperators.Equivalence should keep bool? return type)
+Ewout - Fixed forward refs branch 4. Some new issues created. New signature for Retrieve. Needs contextid as parameter too.
+Evan - Helping ncqa team get up to speed with cql. Model cql in terms of itself. 
 
 1.2 Blockers
 
@@ -31,6 +34,7 @@ These are the public CQL committers meeting notes for 2024.
 
 
 3. Open Forum
+Pre-processor on elm for "as" conversions needed. Eventually fixing in model or fhirhelpers
 
 
 ## 2024‐08-29 - Final Sprint before September 2024 WGM
