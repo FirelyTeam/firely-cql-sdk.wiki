@@ -35,7 +35,13 @@ Evan - Helping ncqa team get up to speed with cql. Model cql in terms of itself.
 
 3. Open Forum
 Pre-processor on elm for "as" conversions needed. Eventually fixing in model or fhirhelpers
+```
 
+- [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/368 )
+- [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/82)
+- [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/314)
+- [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/438)
+- [x](https://github.com/FirelyTeam/firely-cql-sdk/issues/499)
 
 ## 2024‐08-29 - Final Sprint before September 2024 WGM
 
