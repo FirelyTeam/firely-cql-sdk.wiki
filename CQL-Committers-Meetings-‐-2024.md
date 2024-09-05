@@ -23,6 +23,12 @@ These are the public CQL committers meeting notes for 2024.
 - https://github.com/FirelyTeam/firely-cql-sdk/issues/1314
 - https://github.com/FirelyTeam/firely-cql-sdk/issues/438
 - https://github.com/FirelyTeam/firely-cql-sdk/issues/499
+2.2. Build Process in local Development
+- Build configurations for
+  - No packager targets
+  - Complete packager targets cql --> elm --> c#
+  - Maybe exclude resources, since they are not checked into the repo?
+
 
 3. Open Forum
 
