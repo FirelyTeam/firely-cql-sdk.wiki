@@ -30,6 +30,8 @@ Evan - Helping ncqa team get up to speed with cql. Model cql in terms of itself.
 
 3. Open Forum
 Pre-processor on elm for "as" conversions needed. Eventually fixing in model or fhirhelpers
+Consider making DefinitionDictionary internal, since we do not want to allow the generated linq to be directly executed (it misses the value tuples and pre-processors when generating c#)
+
 ```
 Should be discussed for September WGM
 
