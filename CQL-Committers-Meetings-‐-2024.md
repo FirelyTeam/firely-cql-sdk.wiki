@@ -18,7 +18,7 @@ Ewout - Trying to fix ChangeType between Interval<T> to Interval<object>. Centra
    Evan: SignatureMapResult which can give detailed info about the change type.
 Paul - Hosting --> Services refactoring. Service + Options Building. We still need to add better support for getting options from IConfiguration.
    Paul: Many PR's needs reviewing
-
+Rich - Testing
 
 1.2 Blockers
 
