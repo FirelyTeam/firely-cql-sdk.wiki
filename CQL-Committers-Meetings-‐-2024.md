@@ -15,7 +15,7 @@ Ewout - Trying to fix ChangeType between Interval<T> to Interval<object>. Centra
    Evan: Suggest to make all types of T that can be intervaled some kind of empty interface e.g. IIntervalable?
    Paul: Suggest Result type for methods that can either return a valid value or an error. e.g. ChangeType, TypeFor etc. (these take an extra param throwError which should be removed) TODO: Create an issue for this
    Evan: SignatureMapResult which can give detailed info about the change type.
-Paul - Hosting --> Services refactoring. Service + Options Building
+Paul - Hosting --> Services refactoring. Service + Options Building. We still need to add better support for getting options from IConfiguration.
 
 1.2 Blockers
 
