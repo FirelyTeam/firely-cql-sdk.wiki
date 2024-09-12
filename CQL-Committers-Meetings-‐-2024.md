@@ -29,6 +29,8 @@ Ewout - Trying to fix ChangeType between Interval<T> to Interval<object>. Centra
   Rich: Will come up with a plan before Monday. 
     Difficult to schedule time together. First meeting Monday 23.
     Create a Git repo with a demo. And add ideas in there as well.
+* Paul/Evan: Going to be in Alpha stage for some time
+  Paul: Need automated nightly builds from develop-2.0 -> main. These run larger integration tests. TODO: Get Devops
 
 ## 2024‐09-05 - {Short Description}
 
