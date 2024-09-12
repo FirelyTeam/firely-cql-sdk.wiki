@@ -21,6 +21,7 @@ Paul - Hosting --> Services refactoring. Service + Options Building. We still ne
 Rich - Testing
 
 1.2 Blockers
+Evan - https://github.com/FirelyTeam/firely-cql-sdk/issues/513
 
 1.3 Work planned next week
 
