@@ -31,6 +31,7 @@ Ewout - Trying to fix ChangeType between Interval<T> to Interval<object>. Centra
     Create a Git repo with a demo. And add ideas in there as well.
 * Paul/Evan: Going to be in Alpha stage for some time
   Paul: Need automated nightly builds from develop-2.0 -> main. These run larger integration tests. TODO: Get Devops
+  Evan: Will need dedicated build server, because current implementation will time out after a long build.
 
 ## 2024‐09-05 - {Short Description}
 
