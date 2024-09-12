@@ -11,6 +11,10 @@ These are the public CQL committers meeting notes for 2024.
 ```
 1. Standup
 1.1. Work done last week
+Ewout - Trying to fix ChangeType between Interval<T> to Interval<object>. Centralize conversions more.
+   Evan: Suggest to make all types of T that can be intervaled some kind of empty interface e.g. IIntervalable?
+   Paul: Suggest Result type for methods that can either return a valid value or an error. e.g. ChangeType, TypeFor etc. (these take an extra param throwError which should be removed) TODO: Create an issue for this
+   Evan: SignatureMapResult which can give detailed info about the change type.
 
 1.2 Blockers
 
@@ -20,7 +24,11 @@ These are the public CQL committers meeting notes for 2024.
 2.1. {Add topics here}
 
 3. Open Forum
-
+* We need to come up with plan and design for a public API in meeting soon. 
+  Evan: Come up with some use cases
+  Rich: Will come up with a plan before Monday. 
+    Difficult to schedule time together. First meeting Monday 23.
+    Create a Git repo with a demo. And add ideas in there as well.
 
 ## 2024‐09-05 - {Short Description}
 
