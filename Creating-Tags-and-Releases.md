@@ -70,7 +70,9 @@ After pushing the new tag from above, manually create a release for it:
 
 1. For Pre-Release releases, tick the checkbox for `Pre-release`
 
-1. Wait for [pipeline](https://dev.azure.com/firely/firely-net-sdk/_build?definitionId=143&_a=summary) to complete, note you may have to manually click `Approve` on the last `Deploy packages to Nuget` step
+1. Wait for [pipeline](https://dev.azure.com/firely/firely-net-sdk/_build?definitionId=143&_a=summary) to build
+
+1. Click `Approve` on the last `Deploy packages to Nuget` step
 
 1. A few minutes may pass before the Nuget package is visible.
 
