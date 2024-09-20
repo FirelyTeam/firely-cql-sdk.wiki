@@ -48,6 +48,10 @@ The next step is to tag a commit with a version number. After completing the ste
     ```cmd
     git tag --list 
     ```
+    1. Make sure you're on the main branch or your repo with the latest commit. Then capture the commit ID for the next step
+    ```cmd
+    git rev-parse HEAD
+    ```
     1. Create a new tag for a specific commit id, and with an optional message
     ```cmd
     git tag -a v2.0.2-alpha {commit-id}  -m "{message here}"
