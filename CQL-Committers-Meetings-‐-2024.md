@@ -8,7 +8,6 @@ These are the public CQL committers meeting notes for 2024.
 
 **Notes:**
 
-```
 1. Standup
 1.1. Work done last week
 Paul - A lot of work on the VONK CQL Plugin
@@ -24,7 +23,6 @@ Paul - Unplanned request from Rene who would wanted to do a cql presentation. Ho
 
 3. Open Forum
 
-```
 
 ## 2024‐09-12 - {Short Description}
 
