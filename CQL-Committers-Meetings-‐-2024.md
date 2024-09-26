@@ -24,7 +24,7 @@ Paul - Unplanned request from Rene who would wanted to do a cql presentation. Ho
 3. Open Forum
 ```
 
-## 2024‐09-12 - {Short Description}
+## 2024‐09-12 - Service Hosting
 
 **Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
