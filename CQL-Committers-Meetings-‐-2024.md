@@ -7,7 +7,7 @@ These are the public CQL committers meeting notes for 2024.
 **Attendees:** {Modify as Needed} [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
 **Notes:**
-
+```
 1. Standup
 1.1. Work done last week
 Paul - A lot of work on the VONK CQL Plugin
@@ -22,7 +22,7 @@ Paul - Unplanned request from Rene who would wanted to do a cql presentation. Ho
 2.1. {Add topics here}
 
 3. Open Forum
-
+```
 
 ## 2024‐09-12 - {Short Description}
 
