@@ -2,9 +2,33 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
-## 2024‐09-12 - {Short Description}
+## 2024‐09-26 - Choice Types
 
 **Attendees:** {Modify as Needed} [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
+
+**Notes:**
+
+```
+1. Standup
+1.1. Work done last week
+Paul - A lot of work on the VONK CQL Plugin
+Paul - Unplanned request from Rene who would wanted to do a cql presentation. However, choice types are not full supported yet
+  - [Bug on handling conversion from a choice type](https://github.com/FirelyTeam/firely-cql-sdk/issues/570)
+
+1.2 Blockers
+
+1.3 Work planned next week
+
+2. Planned Topics
+2.1. {Add topics here}
+
+3. Open Forum
+
+```
+
+## 2024‐09-12 - {Short Description}
+
+**Attendees:** [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
 **Notes:**
 
