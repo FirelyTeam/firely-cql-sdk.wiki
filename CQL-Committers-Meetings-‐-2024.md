@@ -36,7 +36,7 @@ Paul - Unplanned request from Rene who would wanted to do a cql presentation. Ho
 Ewout - Make Retrieve take RetrieveParameters
 Ewout - Trying to fix ChangeType between Interval<T> to Interval<object>. Centralize conversions more.
    Evan: Suggest to make all types of T that can be intervaled some kind of empty interface e.g. IIntervalable?
-   Paul: Suggest Result type for methods that can either return a valid value or an error. e.g. ChangeType, TypeFor etc. (these take an extra param throwError which should be removed) TODO: Create an issue for this
+   Paul: Suggest Result type for methods that can either return a valid value or an error. e.g. ChangeType, TypeFor etc. (these take an extra param throwError which should be removed) SeeL https://github.com/FirelyTeam/firely-cql-sdk/issues/578
    Evan: SignatureMapResult which can give detailed info about the change type.
 Paul - Hosting --> Services refactoring. Service + Options Building. We still need to add better support for getting options from IConfiguration.
    Paul: Many PR's needs reviewing
