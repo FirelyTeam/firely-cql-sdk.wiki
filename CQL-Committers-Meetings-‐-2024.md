@@ -15,7 +15,7 @@ Paul - Cql Tuple Type serialization, and fix AssemblyLoadContext.Run (and add un
 Paul - Spike started on Cql Choice Types
 Ewout - (Non cql) Focus on Firely .NET SDK 6.0 to improve Date Parsing performance (FhirTypeConverter LRUCache might not be needed in the future)
 Rich - (Non cql) Getting GUI around Firely Server for posting and visualizing requests/responses
-Evan - Design improved model API and how to improve defining cql types
+Evan - Design improved model API and how to improve defining cql types for cql-to-elm. 
 
 1.2 Blockers
 
