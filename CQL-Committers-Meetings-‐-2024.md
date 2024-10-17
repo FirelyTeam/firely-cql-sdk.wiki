@@ -19,6 +19,9 @@ Paul - Cql Tuple Type serialization, and fix AssemblyLoadContext.Run (and add un
 
 2. Planned Topics
 2.1. Paul/Ewout - Assist Rich next week
+2.2. Paul on leave from 24 oct until 14 nov
+2.3. Paul to get assistance from Ishan on fixing cms measures
+2.4. Performance - Libraries (some singletons/and others not). Discussion...
 
 3. Open Forum
 
