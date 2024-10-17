@@ -12,6 +12,10 @@ These are the public CQL committers meeting notes for 2024.
 1. Standup
 1.1. Work done last week
 Paul - Cql Tuple Type serialization, and fix AssemblyLoadContext.Run (and add unit tests)
+Paul - Spike started on Cql Choice Types
+Ewout - (Non cql) Focus on Firely .NET SDK 6.0 to improve Date Parsing performance (FhirTypeConverter LRUCache might not be needed in the future)
+Rich - (Non cql) Getting GUI around Firely Server for posting and visualizing requests/responses
+Evan - Design improved model API and how to improve defining cql types
 
 1.2 Blockers
 
@@ -21,7 +25,7 @@ Paul - Cql Tuple Type serialization, and fix AssemblyLoadContext.Run (and add un
 2.1. Paul/Ewout - Assist Rich next week
 2.2. Paul on leave from 24 oct until 14 nov
 2.3. Paul to get assistance from Ishan on fixing cms measures
-2.4. Performance - Libraries (some singletons/and others not). Discussion...
+2.4. Performance - Libraries (some singletons/and others not). Discussion
 
 3. Open Forum
 
