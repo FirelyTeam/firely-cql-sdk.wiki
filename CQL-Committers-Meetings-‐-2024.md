@@ -2,7 +2,7 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
-## 2024‐10-17 - 
+## 2024‐10-17 - Complete Choice Type serialization, Performance running Libraries
 
 **Attendees:** {Modify as Needed} [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
 
