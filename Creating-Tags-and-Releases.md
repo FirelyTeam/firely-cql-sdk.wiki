@@ -4,7 +4,7 @@ Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead,
 
 ## Before You Start
 * Before you start, ensure all PR's are merged to the current development branch (`develop-2.0` at the time of writing this page)
-* Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync
+* Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync. See property `FhirNetApiVersion` in [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props)
 * You will need permissions to create Tags and Releases
 
 ## Update Version
