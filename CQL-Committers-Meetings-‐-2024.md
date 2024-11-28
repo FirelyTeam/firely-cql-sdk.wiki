@@ -2,6 +2,11 @@ These are the public CQL committers meeting notes for 2024.
 
 (most recent notes at the top, template available at the bottom)
 
+## Next Meeting on 2024-11-05
+
+## Holiday Break
+No meetings held on 2024-10-24, 2024-10-31, 2024-11-07, 2024-11-14, 2024-11-21, 2024-11-28
+
 ## 2024‐10-17 - Complete Choice Type serialization, Performance running Libraries
 
 **Attendees:** {Modify as Needed} [Paul](https://github.com/baseTwo), [Evan](https://github.com/EvanMachusak), [Ewout](https://github.com/ewoutkramer), [Rich](https://github.com/richfirely)
