@@ -52,13 +52,13 @@ The next step is to tag a commit with a version number. After completing the ste
     ```cmd
     git rev-parse HEAD
     ```
-    1. Create a new tag for a specific commit id, and with an optional message
+    1. Create a new tag for a specific commit id, and with an optional message. In our case, just make it the same as the version
     ```cmd
-    git tag -a v2.0.2-alpha {commit-id}  -m "{message here}"
+    git tag -a v{version} {commit-id}  -m "{version}"
     ```
     1. Push the new tag to the remote repo. You will need permissions for this.
     ```cmd
-    git push origin v2.0.2-alpha
+    git push origin v{version}
     ```
 
 ## Releasing
