@@ -30,9 +30,7 @@ Refer to this example issue [478](https://github.com/FirelyTeam/firely-cql-sdk/i
     * `rc` (release candidate) is when features are completed and stable, for final testing before a official release
     * `<leave blank>` (official release) is when there are no major bugs left and reliable enough for public use 
 
-1. Important - Keep the version in sync between the Firely SDK used and that in the VONK CQL Plugin. In the `.props` files, also update `FirelySdkVersion` if necessary.
-
-1. You have to rebuild the entire solution, which includes the demo projects. This will also update the `[System.CodeDom.Compiler.GeneratedCode(".NET Code Generation", "2.0.2.0")]` attribute version in the C# generated code.
+1. Important - Keep the version in sync between the Firely SDK used and that in the VONK CQL Plugin. In the `.props` files, also update `FirelySdkVersion` if necessary. This needs to match `FhirNetApiVersion` in the VONK repo, [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props).
 
 1. Commit the branch and pull and merge it. Important: You cannot deploy Releases from a Pull Request itself.
 
