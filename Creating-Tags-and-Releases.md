@@ -87,9 +87,10 @@ After pushing the new tag from above, manually create a release for it:
 * [Hl7.Cql.Invocation](https://www.nuget.org/packages/Hl7.Cql.Invocation)
 * [Hl7.Cql.Iso8601](https://www.nuget.org/packages/Hl7.Cql.Iso8601)
 * [Hl7.Cql.Model](https://www.nuget.org/packages/Hl7.Cql.Model)
-* [Hl7.Cql.Packager](https://www.nuget.org/packages/Hl7.Cql.Packager)
 * [Hl7.Cql.Packaging](https://www.nuget.org/packages/Hl7.Cql.Packaging)
 * [Hl7.Cql.Runtime](https://www.nuget.org/packages/Hl7.Cql.Runtime)
+
+![image](https://github.com/user-attachments/assets/ed9a635f-1383-4fab-aabd-895091185ffa)
 
 ## References
 * Creating Releases for [firely-net-sdk](https://github.com/FirelyTeam/firely-net-sdk/wiki/How-to-create-a-new-release#create-release), which is a useful guide to a more complete process, and includes steps for adding manual release notes.
