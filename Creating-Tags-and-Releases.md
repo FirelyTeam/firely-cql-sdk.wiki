@@ -77,18 +77,24 @@ After pushing the new tag from above, manually create a release for it:
 ## Nuget Packages
 
 * [Hl7.Cql (contains everything)](https://www.nuget.org/packages/Hl7.Cql)
-* [HL7.Cql.Abstractions](https://www.nuget.org/packages/HL7.Cql.Abstractions)
-* [Hl7.Cql.CodeGeneration](https://www.nuget.org/packages/Hl7.Cql.CodeGeneration)
-* [Hl7.Cql.Compiler](https://www.nuget.org/packages/Hl7.Cql.Compiler)
-* [Hl7.Cql.CqlToElm.Grammar](https://www.nuget.org/packages/Hl7.Cql.CqlToElm.Grammar)
-* [Hl7.Cql.CqlToElm](https://www.nuget.org/packages/Hl7.Cql.CqlToElm)
-* [Hl7.Cql.Elm](https://www.nuget.org/packages/Hl7.Cql.Elm)
-* [Hl7.Cql.Fhir](https://www.nuget.org/packages/Hl7.Cql.Fhir)
-* [Hl7.Cql.Invocation](https://www.nuget.org/packages/Hl7.Cql.Invocation)
-* [Hl7.Cql.Iso8601](https://www.nuget.org/packages/Hl7.Cql.Iso8601)
-* [Hl7.Cql.Model](https://www.nuget.org/packages/Hl7.Cql.Model)
-* [Hl7.Cql.Packaging](https://www.nuget.org/packages/Hl7.Cql.Packaging)
-* [Hl7.Cql.Runtime](https://www.nuget.org/packages/Hl7.Cql.Runtime)
+* Runtime
+  * [Hl7.Cql.Iso8601](https://www.nuget.org/packages/Hl7.Cql.Iso8601)
+  * [HL7.Cql.Abstractions](https://www.nuget.org/packages/HL7.Cql.Abstractions)
+  * [Hl7.Cql.Runtime](https://www.nuget.org/packages/Hl7.Cql.Runtime)
+* Model
+  * [Hl7.Cql.Model](https://www.nuget.org/packages/Hl7.Cql.Model)
+  * [Hl7.Cql.Fhir](https://www.nuget.org/packages/Hl7.Cql.Fhir)
+* CQL to ELM
+  * [Hl7.Cql.Elm](https://www.nuget.org/packages/Hl7.Cql.Elm)
+  * [Hl7.Cql.CqlToElm.Grammar](https://www.nuget.org/packages/Hl7.Cql.CqlToElm.Grammar)
+  * [Hl7.Cql.CqlToElm](https://www.nuget.org/packages/Hl7.Cql.CqlToElm)
+* ELM to C#/.NET
+  * [Hl7.Cql.Compiler](https://www.nuget.org/packages/Hl7.Cql.Compiler)
+  * [Hl7.Cql.CodeGeneration](https://www.nuget.org/packages/Hl7.Cql.CodeGeneration)
+* Packaging
+  * [Hl7.Cql.Packaging](https://www.nuget.org/packages/Hl7.Cql.Packaging)
+* Invocation
+  * [Hl7.Cql.Invocation](https://www.nuget.org/packages/Hl7.Cql.Invocation)
 
 ![image](https://github.com/user-attachments/assets/ed9a635f-1383-4fab-aabd-895091185ffa)
 
