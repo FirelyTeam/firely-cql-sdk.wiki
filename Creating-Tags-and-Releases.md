@@ -77,9 +77,18 @@ After pushing the new tag from above, manually create a release for it:
 ## Nuget Packages
 
 * [Hl7.Cql (contains everything)](https://www.nuget.org/packages/Hl7.Cql)
-* [Hl7.Cql.Model](https://www.nuget.org/packages/Hl7.Cql.Model)
-* [Hl7.Cql.Elm](https://www.nuget.org/packages/Hl7.Cql.Elm)
 * [HL7.Cql.Abstractions](https://www.nuget.org/packages/HL7.Cql.Abstractions)
+* [Hl7.Cql.CodeGeneration](https://www.nuget.org/packages/Hl7.Cql.CodeGeneration)
+* [Hl7.Cql.Compiler](https://www.nuget.org/packages/Hl7.Cql.Compiler)
+* [Hl7.Cql.CqlToElm.Grammar](https://www.nuget.org/packages/Hl7.Cql.CqlToElm.Grammar)
+* [Hl7.Cql.CqlToElm](https://www.nuget.org/packages/Hl7.Cql.CqlToElm)
+* [Hl7.Cql.Elm](https://www.nuget.org/packages/Hl7.Cql.Elm)
+* [Hl7.Cql.Fhir](https://www.nuget.org/packages/Hl7.Cql.Fhir)
+* [Hl7.Cql.Invocation](https://www.nuget.org/packages/Hl7.Cql.Invocation)
+* [Hl7.Cql.Iso8601](https://www.nuget.org/packages/Hl7.Cql.Iso8601)
+* [Hl7.Cql.Model](https://www.nuget.org/packages/Hl7.Cql.Model)
+* [Hl7.Cql.Packager](https://www.nuget.org/packages/Hl7.Cql.Packager)
+* [Hl7.Cql.Packaging](https://www.nuget.org/packages/Hl7.Cql.Packaging)
 * [Hl7.Cql.Runtime](https://www.nuget.org/packages/Hl7.Cql.Runtime)
 
 ## References
