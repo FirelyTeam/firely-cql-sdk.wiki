@@ -9,7 +9,7 @@ Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead,
 
 ## Update Version
 To update the version in the .NET assemblies follow these steps.
-Refer to this example issue [478](https://github.com/FirelyTeam/firely-cql-sdk/issues/478) and PR [482](https://github.com/FirelyTeam/firely-cql-sdk/pull/482) which upgrades to `2.0.2-alpha`.
+Refer to this example PR [803](https://github.com/FirelyTeam/firely-cql-sdk/pull/803) which upgrades to `2.0.14-alpha`.
 
 1. Start by creating an issue on the backlog.
 
