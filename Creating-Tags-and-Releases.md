@@ -74,5 +74,11 @@ After pushing the new tag from above, manually create a release for it:
 
 1. A few minutes may pass before the Nuget package is visible.
 
+[Hl7.Cql (contains everything)](https://www.nuget.org/packages/Hl7.Cql)
+[Hl7.Cql.Model](https://www.nuget.org/packages/Hl7.Cql.Model)
+[Hl7.Cql.Elm](https://www.nuget.org/packages/Hl7.Cql.Elm)
+[HL7.Cql.Abstractions](https://www.nuget.org/packages/HL7.Cql.Abstractions)
+[Hl7.Cql.Runtime](https://www.nuget.org/packages/Hl7.Cql.Runtime)
+
 ## References
 * Creating Releases for [firely-net-sdk](https://github.com/FirelyTeam/firely-net-sdk/wiki/How-to-create-a-new-release#create-release), which is a useful guide to a more complete process, and includes steps for adding manual release notes.
