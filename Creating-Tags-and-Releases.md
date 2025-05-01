@@ -24,8 +24,9 @@ Refer to this example PR [803](https://github.com/FirelyTeam/firely-cql-sdk/pull
     * MINOR when you add functionality in a backward compatible manner
     * PATCH when you make backward compatible bug fixes
 
-    Update VersionSuffix:
-    * `alpha` is an exploratory phase and subject to changes without notice, usually for internal use during early testing
+    Update VersionSuffix: 
+    NOTE: To number version suffix, you need to number then `alpha-1`, `alpha-2`, etc.
+    * `alpha` is an exploratory phase and subject to changes without notice, usually for internal use during early testing.
     * `beta` is when features are locked down and features being developed, targeted for general public during external testing
     * `rc` (release candidate) is when features are completed and stable, for final testing before a official release
     * `<leave blank>` (official release) is when there are no major bugs left and reliable enough for public use 
