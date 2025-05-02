@@ -2,12 +2,17 @@ To create a new Release, you have to first create a Tag. This page explains how 
 
 Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead, this can be added at the step where the Release is created mentioned later on this page.
 
+
+> [!IMPORTANT]  
+> The versioning advice on this page is incorrect. Currently pre-releases are documented to be versioned as `1.0.5-alpha`, `1.0.6-alpha`. Instead it shoulkd be `1.0.0.alpha5`, `1.0.0.alpha6`. The documentation must be updated
+
 ## Before You Start
 * Before you start, ensure all PR's are merged to the current development branch (`develop-2.0` at the time of writing this page)
 * Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync. See property `FhirNetApiVersion` in [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props)
 * You will need permissions to create Tags and Releases
 
 ## Update Version
+
 To update the version in the .NET assemblies follow these steps.
 Refer to this example PR [803](https://github.com/FirelyTeam/firely-cql-sdk/pull/803) which upgrades to `2.0.14-alpha`.
 
