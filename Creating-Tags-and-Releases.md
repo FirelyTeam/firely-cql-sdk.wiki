@@ -23,13 +23,15 @@ Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead,
 ## Update Version
 
 To update the version in the .NET assemblies follow these steps.
-Refer to this example PR [803](https://github.com/FirelyTeam/firely-cql-sdk/pull/803) which upgrades to `2.0.14-alpha`.
+Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull/852) which upgrades to `2.0.1-beta.0`. (Note that before this, the versioning was done incorrectly on the alpha releases)
 
 1. Start by creating an issue on the backlog.
 
 1. Check out the latest repo and create a branch
 
-1. Open all the `*.props` files, and update the `VersionPrefix` and `VersionSuffix` properties.
+1. Open all the `*.props` files, and update the `VersionPrefix` and `VersionSuffix` properties e.g.
+
+    ![image](https://github.com/user-attachments/assets/253220e9-ad01-40bb-acec-1235a5200445)
 
     **Semantic Versioning Guideline**:
 
@@ -39,7 +41,7 @@ Refer to this example PR [803](https://github.com/FirelyTeam/firely-cql-sdk/pull
     * PATCH when you make backward compatible bug fixes
 
     Update VersionSuffix: 
-    NOTE: To number version suffix, you need to number then `alpha-1`, `alpha-2`, etc.
+    NOTE: To number version suffix, you need to number then `beta.1`, `beta.2`, etc.
     * `alpha` is an exploratory phase and subject to changes without notice, usually for internal use during early testing.
     * `beta` is when features are locked down and features being developed, targeted for general public during external testing
     * `rc` (release candidate) is when features are completed and stable, for final testing before a official release
