@@ -1,16 +1,3 @@
-> [!IMPORTANT]  
-> The versioning advice on this page is incorrect. Currently pre-releases are documented to be versioned as `1.0.5-alpha`, `1.0.6-alpha`. 
-> <br>
-> Instead it should be `2.1.0-alpha.18`. The documentation must be updated
-> e.g.
-> ```xml
-> <PropertyGroup>
->   <VersionPrefix>2.1.0</VersionPrefix>
->   <VersionSuffix>alpha.18</VersionSuffix>
-> </PropertyGroup>
-> ```
-
-
 To create a new Release, you have to first create a Tag. This page explains how to do this.
 
 Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead, this can be added at the step where the Release is created mentioned later on this page.
