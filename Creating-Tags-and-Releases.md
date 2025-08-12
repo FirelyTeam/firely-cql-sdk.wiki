@@ -1,8 +1,51 @@
-To create a new Release, you have to first create a Tag. This page explains how to do this.
+# Versioning Introducation
 
-Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead, this can be added at the step where the Release is created mentioned later on this page.
+## Semantic Versioning Basics
+
+Most C# projects follow **Semantic Versioning (SemVer)**: `MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]`
+-   **MAJOR**: Breaking changes
+-   **MINOR**: New features, backward-compatible
+-   **PATCH**: Bug fixes, backward-compatible
+-   **PRERELEASE**: Optional tag like `-rc`, `-beta`, `-alpha`
+-   **BUILD**: Optional metadata (e.g., commit hash)
+
+## Versioning Strategy Example
+
+| Stage | Version | Notes |
+| --- | --- | --- |
+| Alpha | `1.2.0-alpha.1` | Early preview with incomplete features; used for internal testing and experimentation. Expect instability and frequent changes.
+| Beta | `1.2.0-beta.1` | Feature-complete but still undergoing significant testing. Suitable for external testers and early adopters. May contain known issues.
+| Release Candidate | `1.2.0-rc.1` | Versioning a project as a Release Candidate (RC) is an important step in signaling that your software is feature-complete and nearing final release, but still undergoing final testing.
+| Final Release | `1.2.0` | Stable, production-ready version. All major bugs resolved and thoroughly tested. This is the version recommended for general use.
+
+## NuGet Considerations
+
+Pre-release versions (like -rc.1) are not installed by default unless explicitly requested.
+Use dotnet pack to generate the .nupkg with the correct version.
+Consumers must specify --prerelease when installing via CLI.
+
+### What Are `VersionPrefix` and `VersionSuffix`?
+
+These two properties combine to form the full `Version` used by NuGet and other tools:
+
+```xml
+<PropertyGroup>
+  <VersionPrefix>1.2.0</VersionPrefix>
+  <VersionSuffix>rc.1</VersionSuffix>
+</PropertyGroup>
+
+```
+
+This results in:
+
+```plaintext
+Version = 1.2.0-rc.1
+```
+
+# Updating Version and Releasing
 
 ## Before You Start
+
 * Before you start, ensure all PR's are merged to the current development branch (`develop-2.0` at the time of writing this page)
 * Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync. See property `FhirNetApiVersion` in [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props)
 * You will need permissions to create Tags and Releases
@@ -40,6 +83,8 @@ Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull
 
 ## Tagging 
 
+Before creating a Release, you have to first create a Tag.
+
 The next step is to tag a commit with a version number. After completing the steps above, continue as follows:
 
 1. Find the commit version that you want the new release on.
@@ -64,6 +109,9 @@ The next step is to tag a commit with a version number. After completing the ste
     ```
 
 ## Releasing
+
+Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead, this can be added at the step where the Release is created mentioned later on this page.
+
 After pushing the new tag from above, manually create a release for it:
 
 1. In GitHub, go to [Tags](https://github.com/FirelyTeam/firely-cql-sdk/tags),  click `...` on the tag you're interested to release and click `Create Release`
