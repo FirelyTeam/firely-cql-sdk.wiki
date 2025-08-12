@@ -33,7 +33,6 @@ These two properties combine to form the full `Version` used by NuGet and other 
   <VersionPrefix>1.2.0</VersionPrefix>
   <VersionSuffix>rc.1</VersionSuffix>
 </PropertyGroup>
-
 ```
 
 This results in:
@@ -61,21 +60,12 @@ Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull
 
 1. Open all the `*.props` files, and update the `VersionPrefix` and `VersionSuffix` properties e.g.
 
-    ![image](https://github.com/user-attachments/assets/253220e9-ad01-40bb-acec-1235a5200445)
-
-    **Semantic Versioning Guideline**:
-
-    Update VersionPrefix:
-    * MAJOR when you make incompatible API changes
-    * MINOR when you add functionality in a backward compatible manner
-    * PATCH when you make backward compatible bug fixes
-
-    Update VersionSuffix: 
-    NOTE: To number version suffix, you need to number then `beta.1`, `beta.2`, etc.
-    * `alpha` is an exploratory phase and subject to changes without notice, usually for internal use during early testing.
-    * `beta` is when features are locked down and features being developed, targeted for general public during external testing
-    * `rc` (release candidate) is when features are completed and stable, for final testing before a official release
-    * `<leave blank>` (official release) is when there are no major bugs left and reliable enough for public use 
+    ```xml
+    <PropertyGroup>
+      <VersionPrefix>1.2.0</VersionPrefix>
+      <VersionSuffix>rc.1</VersionSuffix>
+    </PropertyGroup>
+    ```
 
 1. Important - Keep the version in sync between the Firely .NET SDK used in the VONK CQL Plugin and the CQL SDK. Copy the `FhirNetApiVersion` in the VONK repo, [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props) and update `FirelySdkVersion` in `cql-base.props` and `cql-demo.props`.
 
@@ -150,5 +140,6 @@ After pushing the new tag from above, manually create a release for it:
 
 ![image](https://github.com/user-attachments/assets/ed9a635f-1383-4fab-aabd-895091185ffa)
 
-## References
+# References
+
 * Creating Releases for [firely-net-sdk](https://github.com/FirelyTeam/firely-net-sdk/wiki/How-to-create-a-new-release#create-release), which is a useful guide to a more complete process, and includes steps for adding manual release notes.
