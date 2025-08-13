@@ -108,7 +108,9 @@ After pushing the new tag from above, manually create a release for it:
 
 1. Click the `Generate Release Notes` button, and add additional comments as necessary
 
-1. For Pre-Release releases, tick the checkbox for `Pre-release`
+    1. For pre-releases (alpha, beta, release candidates), tick the checkbox for `Pre-release`
+
+    1. For final releases that should become the latest release shown on the repo homepage, tick the checkbox for `Latest Release`
 
 1. Wait for [pipeline](https://dev.azure.com/firely/firely-net-sdk/_build?definitionId=143&_a=summary) to build
 
