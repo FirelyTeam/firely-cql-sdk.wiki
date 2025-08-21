@@ -1,5 +1,3 @@
-ℹ️ Note: This document is a work in progress and under review
-
 ## Overview
 
 This document establishes the official Firely git branching strategy and workflow guidelines. These guidelines ensure consistent development practices, clear release management, and efficient collaboration across the team.
