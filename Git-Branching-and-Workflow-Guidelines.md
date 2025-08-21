@@ -32,7 +32,7 @@ Firely's branching strategy is based on **Gitflow** with modifications to suppor
 
 #### Short-Lived Branches
 
-1. **Feature branches** - `feature/issue-number-feature-name` or `feature/issue-number`
+1. **Feature branches** - `feature/issue-number-feature-name`, `feature/issue-number` where options at the first level include `feature`, `fix`
    - Created from `develop` for new features
    - Merged back to `develop` via pull request
    - Deleted after successful merge
