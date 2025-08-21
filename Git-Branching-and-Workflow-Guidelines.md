@@ -70,8 +70,7 @@ Firely's branching strategy is based on **Gitflow** with modifications to suppor
 gitGraph
     commit id: "Initial"
     branch develop
-    commit id: "Dev commit 1"
-    commit id: "Dev commit 2"
+    commit id: "Previous dev commits"
     branch feature/123-new-feature
     commit id: "Feature work 1"
     commit id: "Feature work 2"
