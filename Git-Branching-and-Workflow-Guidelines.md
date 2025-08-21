@@ -4,8 +4,6 @@
 
 This document establishes the official Firely git branching strategy and workflow guidelines. These guidelines ensure consistent development practices, clear release management, and efficient collaboration across the team.
 
-**Scope:** These guidelines apply primarily to Firely Server and Firely Auth projects. For SDK projects, simplified workflows may be more appropriate depending on the project's specific requirements.
-
 ## Branching Strategy
 
 ### Core Philosophy
@@ -148,8 +146,8 @@ gitGraph
     merge release/2.1.1
 ```
 
-**Alternative Approach: Fork from tag**
-- Start from specific version tag when develop approach not feasible
+**Alternative Approach: Fork from support branch**
+- This should already be tagged with the latest release of that major version
 - May require cherry-picking or rework due to pipeline/dependency changes
 - Use when develop has diverged significantly from released version
 
@@ -224,7 +222,7 @@ All long-lived branches (`develop`, `support/X.x`) must have:
 
 ### Merge Strategies
 
-- **Feature branches → develop**: Squash and merge
+- **Feature branches → develop**: merge commit
 - **Release branches → support branches**: Create merge commit
 - **Hotfix branches**: Match target branch merge strategy
 
@@ -261,32 +259,3 @@ All long-lived branches (`develop`, `support/X.x`) must have:
 - Update relevant documentation with feature changes
 - Maintain changelog for each release
 - Document breaking changes clearly
-
-## Migration and Adoption
-
-### Transitioning Existing Work
-- Complete in-progress features on current branches before adopting new strategy
-- Migrate existing feature branches to new naming convention gradually
-- Update local development environments to track new branch structure
-
-### Team Communication
-- Announce strategy changes with adequate notice
-- Provide training on new workflow procedures
-- Maintain support during transition period
-
-## Emergency Procedures
-
-### Rollback Strategy
-- Maintain ability to quickly revert problematic releases
-- Use support branches to create emergency hotfix releases
-- Document incident response procedures
-
-### Contact Information
-- Designate branch administrators for emergency access
-- Maintain escalation procedures for critical issues
-- Ensure 24/7 availability during major releases
-
----
-
-**Questions or Clarifications?**  
-Contact the development team or repository administrators for guidance on implementing these guidelines.
