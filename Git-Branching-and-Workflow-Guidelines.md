@@ -1,6 +1,6 @@
 ℹ️ Note: This document is a work in progress and under review
 
-# Git Branching and Flow Guidelines
+# Git Branching and Workflow Guidelines
 
 **Document Version:** 1.0  
 **Effective Date:** January 2025  
