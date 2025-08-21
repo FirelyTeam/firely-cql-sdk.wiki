@@ -245,8 +245,8 @@ All long-lived branches (`develop`, `support/X.x`) must have:
 - Follow conventional commit format when possible
 
 ### Branch Naming
-- Use lowercase with hyphens for separation
-- Include issue numbers when applicable
+- Use hyphens for separation
+- Include issue numbers
 - Be descriptive but concise
 
 ### Code Review
