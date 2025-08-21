@@ -95,7 +95,7 @@ gitGraph
    - Update version numbers and changelogs
    - Create pull request to merge into appropriate support branch
    - Tag the merge commit with version number
-   - Merge release branch back to source branch if needed
+   - Merge release branch back to source branch
    - Delete release branch
 
 #### Release Process Flow
@@ -104,7 +104,7 @@ gitGraph
 gitGraph
     commit id: "Initial"
     branch develop
-    commit id: "Dev work"
+    commit id: "Previous merge commit"
     commit id: "Ready for release"
     branch release/2.1.0
     commit id: "Version bump"
