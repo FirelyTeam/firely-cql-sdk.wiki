@@ -45,7 +45,7 @@ Version = 1.2.0-rc.1
 
 ## Before You Start
 
-* Before you start, ensure all PR's are merged to the current development branch (`develop-2.0` at the time of writing this page)
+* Before you start, ensure all PR's are merged to the current development branch
 * Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync. See property `FhirNetApiVersion` in [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props)
 * You will need permissions to create Tags and Releases
 
