@@ -69,6 +69,8 @@ Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull
 
 1. Important - Keep the version in sync between the Firely .NET SDK used in the VONK CQL Plugin and the CQL SDK. Copy the `FhirNetApiVersion` in the VONK repo, [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props) and update `FirelySdkVersion` in `cql-base.props` and `cql-demo.props`.
 
+1. Update the version number in the main README.md
+
 1. Commit the branch and pull and merge it. Important: You cannot deploy Releases from a Pull Request itself.
 
 ## Tagging 
