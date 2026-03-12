@@ -118,7 +118,7 @@ After pushing the new tag from above, manually create a release for it:
 
 1. Wait for [pipeline](https://dev.azure.com/firely/firely-net-sdk/_build?definitionId=143&_a=summary) to build
 
-1. ⚠️ Before proceeding with the next step, certificates need to be pushed to the NuGet server. Only Firely DevOps Admin can do this, so they need to be instructed to do this and revert. 
+1. **⚠️ Before proceeding with the next step, certificates need to be pushed to the NuGet server. Only Firely DevOps Admin can do this, so they need to be instructed to do this and revert. **
 
 1. Click `Approve` on the last `Deploy packages to Nuget` step
 
