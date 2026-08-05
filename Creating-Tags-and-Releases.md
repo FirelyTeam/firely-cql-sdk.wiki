@@ -69,7 +69,7 @@ Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull
     </PropertyGroup>
     ```
 
-1. Important - Keep the version in sync between the Firely .NET SDK used in the VONK CQL Plugin and the CQL SDK. Copy the `FhirNetApiVersion` in the VONK repo, [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props) and update `FirelyNetVersion` in `cql-base.props` and `cql-demo.props`.
+1. Important - Keep the version in sync between the Firely .NET SDK used in the VONK CQL Plugin and the CQL SDK. Copy the `FhirNetApiVersion` in the VONK repo, [Directory.Packages.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Directory.Packages.props) and update `FirelyNetVersion` in `cql-base.props` and `cql-demo.props`.
 
 1. Update the version number in the main README.md
 
@@ -89,7 +89,7 @@ The next step is to tag a commit with a version number. After completing the ste
     ```cmd
     git tag --list 
     ```
-    1. Make sure you're on the main branch or your repo with the latest commit. Then capture the commit ID for the next step
+    1. Make sure you're on the "develop" branch or your repo with the latest commit. Then capture the commit ID for the next step
     ```cmd
     git rev-parse HEAD
     ```
