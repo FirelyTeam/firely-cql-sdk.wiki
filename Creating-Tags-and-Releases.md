@@ -151,6 +151,16 @@ After pushing the new tag from above, manually create a release for it:
 
 1. A few minutes may pass before the Nuget package is visible.
 
+1. **Announce the release internally.** Post the released version number together with the release
+   notes' `tl;dr` section to the **Firely Release** Slack channel. The `tl;dr` exists for exactly
+   this purpose - breaking changes, required migrations and highlights in three lines - so paste it
+   as written rather than re-summarising it.
+
+    ⚠️ This channel is **internal to Firely**. It is not a substitute for the GitHub Release, which
+    remains the public record; it is how the rest of Firely - Vonk/Firely Server in particular,
+    which pins this SDK - finds out that a new version is available and whether it needs anything
+    of them.
+
 ## Nuget Packages
 
 * [Hl7.Cql (contains everything)](https://www.nuget.org/packages/Hl7.Cql)
