@@ -8,7 +8,7 @@ answers *how much work will this cost me to adopt?* rather than *what kind of ch
 
 | Digit | Signals to a consumer |
 | --- | --- |
-| **MACRO** | "You will need to dedicate significant time to upgrading." Also raised by declaring a new engine generation. |
+| **MACRO** | "This is a new generation of the SDK - set aside real time to upgrade." We bump this digit **only as a deliberate decision**, when we rethink the SDK and roll out major changes. It is never a side effect of any individual change, however breaking that change is. |
 | **MESO** | "Some small effort may be required to make sure this version works for you." |
 | **MICRO** | "This change doesn't intend for you to need to do anything." |
 
@@ -22,10 +22,14 @@ when it changes CQL evaluation results or the code generator version, and **new 
 in MICRO releases**, since additions cost existing consumers nothing.
 
 Pre-release identifiers keep SemVer 2.0 syntax (`alpha.N`, `beta.N`, `rc.N`), because NuGet's
-ordering and opt-in resolution depend on it. Decide the EffVer level first, then append the suffix:
-`VersionPrefix` always names the version you intend to ship. The one exception is a *declared*
-MACRO - a new engine generation may be declared, and its prefix fixed, before the adoption cost is
-known.
+ordering and opt-in resolution depend on it. Decide the level first, then append the suffix:
+`VersionPrefix` always names the version you intend to ship.
+
+A MACRO bump is the one case where the number is settled up front. Because starting a new SDK
+generation is a decision we take rather than a cost we measure, we can open that generation in
+alpha - `3.0.0-alpha.1` - before knowing how much work the finished release will ask of anyone, and
+the leading digit stays put even if that work turns out to be small. This is how the `2.x` line
+began: `v2.0.0-alpha` was tagged more than a year before the first `2.x` final release.
 
 Note that `GeneratorToolVersion` is a **separate scale** and *does* follow SemVer. Do not conflate
 the two.
