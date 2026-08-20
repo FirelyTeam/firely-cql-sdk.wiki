@@ -1,13 +1,34 @@
-# Versioning Introducation
+# Versioning
 
-## Semantic Versioning Basics
+The Firely CQL SDK does **not** use Semantic Versioning. It uses
+[EffVer](https://jacobtomlinson.dev/effver/) - Intended Effort Versioning - where each digit
+answers *how much work will this cost me to adopt?* rather than *what kind of change is it?*
 
-Most C# projects follow **Semantic Versioning (SemVer)**: `MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]`
--   **MAJOR**: Breaking changes
--   **MINOR**: New features, backward-compatible
--   **PATCH**: Bug fixes, backward-compatible
--   **PRERELEASE**: Optional tag like `-rc`, `-beta`, `-alpha`
--   **BUILD**: Optional metadata (e.g., commit hash)
+`MACRO.MESO.MICRO`
+
+| Digit | Signals to a consumer |
+| --- | --- |
+| **MACRO** | "You will need to dedicate significant time to upgrading." Also raised by declaring a new engine generation. |
+| **MESO** | "Some small effort may be required to make sure this version works for you." |
+| **MICRO** | "This change doesn't intend for you to need to do anything." |
+
+The canonical rules - what triggers each digit, what never affects the version, how pre-release
+suffixes fit, and where this deviates from EffVer as published - live in the repository at
+[docs/versioning.md](https://github.com/FirelyTeam/firely-cql-sdk/blob/develop/docs/versioning.md).
+**That document is authoritative; this page covers only the mechanics of tagging and releasing.**
+
+Two things differ from SemVer intuition and catch people out: a **bug fix can force a MESO bump**
+when it changes CQL evaluation results or the code generator version, and **new public API arrives
+in MICRO releases**, since additions cost existing consumers nothing.
+
+Pre-release identifiers keep SemVer 2.0 syntax (`alpha.N`, `beta.N`, `rc.N`), because NuGet's
+ordering and opt-in resolution depend on it. Decide the EffVer level first, then append the suffix:
+`VersionPrefix` always names the version you intend to ship. The one exception is a *declared*
+MACRO - a new engine generation may be declared, and its prefix fixed, before the adoption cost is
+known.
+
+Note that `GeneratorToolVersion` is a **separate scale** and *does* follow SemVer. Do not conflate
+the two.
 
 ## Versioning Strategy Example
 
@@ -46,21 +67,23 @@ Version = 1.2.0-rc.1
 ## Before You Start
 
 * Before you start, ensure all PR's are merged to the current development branch
-* Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync. See property `FhirNetApiVersion` in [Vonk.props](https://github.com/FirelyTeam/Vonk/blob/develop/src/Vonk.props)
+* Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync. See property `FhirNetApiVersion` in [Directory.Packages.props](https://github.com/FirelyTeam/Vonk/blob/develop/Directory.Packages.props)
 * You will need permissions to create Tags and Releases
 * **[NEW] Move all public api lines from the Unshipped to Shipped txt files**
-* **[NEW] Empty out the vnext-release-notes.md file, those must be copied and manually pasted in github during the Release Notes creation (see below)**
+* Consolidate the release-note fragments under [docs/releases/vnext/](https://github.com/FirelyTeam/firely-cql-sdk/tree/develop/docs/releases/vnext) into the new versioned release note, then delete them. `vnext-release-notes.md` has been a static pointer doc since #1445 and is not edited.
 
 ## Update Version
 
 To update the version in the .NET assemblies follow these steps.
 Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull/852) which upgrades to `2.1.0-beta.1`. (Note that before this, the versioning was done incorrectly on the alpha releases)
 
+1. **Decide the version level first.** Apply [docs/versioning.md](https://github.com/FirelyTeam/firely-cql-sdk/blob/develop/docs/versioning.md) and record which trigger fired. This goes in the release-notes document's `### Version Level` section and in the version-bump PR's description. Do not justify the level by what previous releases did - the history is inconsistent, so precedent proves nothing.
+
 1. Start by creating an issue on the backlog.
 
 1. Check out the latest repo and create a branch
 
-1. Open all the `*.props` files, and update the `VersionPrefix` and `VersionSuffix` properties e.g.
+1. Update `VersionPrefix` in **every** `*.props` file that declares it - currently `cql-sdk.props` and `Demo/cql-demo.props` - plus `VersionSuffix` for a pre-release, e.g.
 
     ```xml
     <PropertyGroup>
@@ -104,7 +127,7 @@ The next step is to tag a commit with a version number. After completing the ste
 
 ## Releasing
 
-Note: For the CQL repo, there is no `Release Notes.md` in the repo yet. Instead, this can be added at the step where the Release is created mentioned later on this page.
+Note: versioned release notes live in [docs/releases/](https://github.com/FirelyTeam/firely-cql-sdk/tree/develop/docs/releases). Paste the new document's content into the GitHub Release body.
 
 After pushing the new tag from above, manually create a release for it:
 
