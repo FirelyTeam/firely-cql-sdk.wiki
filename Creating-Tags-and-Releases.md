@@ -71,7 +71,7 @@ Version = 1.2.0-rc.1
 ## Before You Start
 
 * Before you start, ensure all PR's are merged to the current development branch
-* Capture the Firely .NET SDK version used in the VONK CQL Plugin. These need to be in sync. See property `FhirNetApiVersion` in [Directory.Packages.props](https://github.com/FirelyTeam/Vonk/blob/develop/Directory.Packages.props)
+* Note the Firely .NET SDK version used in the VONK CQL Plugin - property `FhirNetApiVersion` in [Vonk's Directory.Packages.props](https://github.com/FirelyTeam/Vonk/blob/develop/Directory.Packages.props) - and compare it with `FirelyNetVersion` in [our Directory.Packages.props](https://github.com/FirelyTeam/firely-cql-sdk/blob/develop/Directory.Packages.props). **Ours being higher is expected, not a problem to fix** - see [Firely .NET SDK version and Vonk](#firely-net-sdk-version-and-vonk) below.
 * You will need permissions to create Tags and Releases
 * **[NEW] Move all public api lines from the Unshipped to Shipped txt files**
 * Consolidate the release-note fragments under [docs/releases/vnext/](https://github.com/FirelyTeam/firely-cql-sdk/tree/develop/docs/releases/vnext) into the new versioned release note, then delete them. `vnext-release-notes.md` has been a static pointer doc since #1445 and is not edited.
@@ -96,9 +96,20 @@ Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull
     </PropertyGroup>
     ```
 
-1. Important - Keep the version in sync between the Firely .NET SDK used in the VONK CQL Plugin and the CQL SDK. Copy the `FhirNetApiVersion` in the VONK repo, [Directory.Packages.props](https://github.com/FirelyTeam/Vonk/blob/develop/Directory.Packages.props) and update `FirelyNetVersion` in `cql-base.props` and `cql-demo.props`.
+1. Check `FirelyNetVersion` against Vonk, but **do not copy Vonk's value into ours** - see [Firely .NET SDK version and Vonk](#firely-net-sdk-version-and-vonk) below. Record both versions in the release notes and carry on.
 
 1. Update the version number in the main README.md
+
+### Firely .NET SDK version and Vonk
+
+`FirelyNetVersion` lives in the root [Directory.Packages.props](https://github.com/FirelyTeam/firely-cql-sdk/blob/develop/Directory.Packages.props), which since central package management was adopted is the **single source of truth for every external package version**. It is no longer in `cql-base.props` or `cql-demo.props`, and projects no longer carry a `Version` attribute on `PackageReference` at all.
+
+An older version of this page said to copy `FhirNetApiVersion` from Vonk into our value. **Do not do that** - it would lower our version. The relationship is a floor tied to adoption, not continuous equality:
+
+* The CQL SDK moves first. Vonk moves to our version as part of upgrading the CQL SDK, so the two converge at adoption and differ in between. **Finding ours higher than Vonk's is the normal state and is not a reason to change, delay or revert anything.**
+* What must hold is at Vonk's adoption moment: `Hl7.Cql.Fhir` declares `Hl7.Fhir.Base >= FirelyNetVersion`, and Vonk pins `Hl7.Fhir.Base` directly, so when Vonk bumps `FirelyCqlVersion` its `FhirNetApiVersion` must already be at or above ours, or NuGet reports a package downgrade.
+
+So the release-time action is to **record** both versions in the release notes, not to reconcile them. The consumer-facing consequence worth stating there: a host that pins the Firely .NET SDK directly has to move that pin in the same step as the CQL SDK upgrade, not afterwards.
 
 1. Commit the branch and pull and merge it. Important: You cannot deploy Releases from a Pull Request itself.
 
