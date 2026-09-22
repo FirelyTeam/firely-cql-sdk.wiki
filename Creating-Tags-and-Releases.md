@@ -199,9 +199,9 @@ How those projects depend on one another, grouped by the solution folder each si
 points from a project to a project it references; references that are implied transitively are left
 out, so each arrow is a reference the project declares and does not already get through another.
 
-Mermaid source: [Creating-Tags-and-Releases.project-dependencies.mmd](diagrams/Creating-Tags-and-Releases.project-dependencies.mmd)
+Mermaid source: [Creating-Tags-and-Releases.project-dependencies.mmd](https://raw.githubusercontent.com/wiki/FirelyTeam/firely-cql-sdk/diagrams/Creating-Tags-and-Releases.project-dependencies.mmd)
 
-![Firely CQL SDK project dependencies](diagrams/Creating-Tags-and-Releases.project-dependencies.svg)
+![Firely CQL SDK project dependencies](https://raw.githubusercontent.com/wiki/FirelyTeam/firely-cql-sdk/diagrams/Creating-Tags-and-Releases.project-dependencies.svg)
 
 Nodes are named after the *project*. Three of them publish under a package id you cannot derive from
 that name: `Cql.Firely` ships as `Hl7.Cql.Fhir`, `Cql.Grammar` as `Hl7.Cql.CqlToElm.Grammar`, and
