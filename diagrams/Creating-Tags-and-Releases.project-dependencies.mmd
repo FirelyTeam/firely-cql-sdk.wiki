@@ -1,0 +1,65 @@
+%%{init: {
+    'layout': 'elk',
+    'themeVariables':{
+      'lineColor': '#333',
+      'lineWidth': 4
+    },
+    'themeCSS': '.edgeLabel, .edgeLabel p, .edgeLabel rect, .labelBkg { background: transparent !important; background-color: transparent !important; fill: transparent !important; }'
+}}%%
+flowchart BT
+
+    subgraph runtime["00 Runtime"]
+        direction TB
+        Iso8601["<b>Iso8601</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>ISO 8601 date, time and datetime structures whose components below the most significant one are nullable, and which understand precision.</div>"]
+        CqlAbstractions["<b>Cql.Abstractions</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Shared interfaces and abstractions used across every SDK assembly.</div>"]
+        CqlRuntime["<b>Cql.Runtime</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>The runtime components CQL execution requires, including the operator implementations generated code calls.</div>"]
+    end
+
+    subgraph model["10 Model"]
+        direction TB
+        CqlModel["<b>Cql.Model</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Incorporates CQL model information into the runtime.</div>"]
+        CqlFirely["<b>Cql.Firely</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Bindings for the Firely .NET SDK's FHIR POCOs.</div>"]
+    end
+
+    subgraph cqltoelm["20 Cql to Elm"]
+        direction TB
+        CqlGrammar["<b>Cql.Grammar</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>ANTLR-generated lexer and parser for the CQL grammar (cql.g4).</div>"]
+        Elm["<b>Elm</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Abstractions for the Expression Logical Model (ELM), and utilities to deserialize an ELM library into classes.</div>"]
+        CqlCqlToElm["<b>Cql.CqlToElm</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Translates CQL into ELM, and provides CQL unit conversion.</div>"]
+    end
+
+    subgraph elmtocsharp["30 Elm to C#"]
+        direction TB
+        CqlCompiler["<b>Cql.Compiler</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Translates ELM into a typed intermediate representation (IR).</div>"]
+        CodeGenerationNET["<b>CodeGeneration.NET</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Prints the typed IR as C# source and compiles that C# into .NET assemblies.</div>"]
+    end
+
+    subgraph packaging["40 FHIR Resource Packaging"]
+        CqlPackaging["<b>Cql.Packaging</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Packages CQL artifacts as FHIR Library resources.</div>"]
+    end
+
+    subgraph invocation["55 Library Invocation"]
+        CqlInvocation["<b>Cql.Invocation</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>Invokes CQL held in packaged libraries.</div>"]
+    end
+
+    subgraph cli["CQL Packaging CLI"]
+        PackagerCLI["<b>PackagerCLI</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>.NET tool packaging CQL, ELM and build output into a FHIR Library resource.</div>"]
+    end
+
+    Cql["<b>Cql</b><br/><div style='text-align:left; max-width:280px; overflow-wrap:anywhere;'>The meta-package pulling in everything above: a platform for evaluating logic written in HL7 CQL.</div>"]
+
+    CqlAbstractions --> Iso8601
+    CqlRuntime --> CqlAbstractions
+    CqlRuntime --> CqlGrammar
+    CqlModel --> CqlRuntime
+    CqlFirely --> CqlRuntime
+    Elm --> CqlFirely
+    Elm --> CqlModel
+    CqlCqlToElm --> Elm
+    CqlCompiler --> Elm
+    CodeGenerationNET --> CqlCompiler
+    CodeGenerationNET --> CqlCqlToElm
+    CqlPackaging --> CodeGenerationNET
+    CqlInvocation --> CqlPackaging
+    PackagerCLI --> CqlPackaging
+    Cql --> CqlInvocation

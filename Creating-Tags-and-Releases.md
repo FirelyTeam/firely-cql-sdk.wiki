@@ -195,7 +195,17 @@ After pushing the new tag from above, manually create a release for it:
 * Invocation
   * [Hl7.Cql.Invocation](https://www.nuget.org/packages/Hl7.Cql.Invocation)
 
-![image](https://github.com/user-attachments/assets/ed9a635f-1383-4fab-aabd-895091185ffa)
+How those projects depend on one another, grouped by the solution folder each sits in. An arrow
+points from a project to a project it references; references that are implied transitively are left
+out, so each arrow is a reference the project declares and does not already get through another.
+
+Mermaid source: [Creating-Tags-and-Releases.project-dependencies.mmd](diagrams/Creating-Tags-and-Releases.project-dependencies.mmd)
+
+![Firely CQL SDK project dependencies](diagrams/Creating-Tags-and-Releases.project-dependencies.svg)
+
+Nodes are named after the *project*. Three of them publish under a package id you cannot derive from
+that name: `Cql.Firely` ships as `Hl7.Cql.Fhir`, `Cql.Grammar` as `Hl7.Cql.CqlToElm.Grammar`, and
+`PackagerCLI` as `Hl7.Cql.Packager`.
 
 # References
 
