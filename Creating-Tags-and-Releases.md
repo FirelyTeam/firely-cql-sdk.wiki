@@ -188,9 +188,10 @@ After pushing the new tag from above, manually create a release for it:
   * [Hl7.Cql.CqlToElm](https://www.nuget.org/packages/Hl7.Cql.CqlToElm)
 * ELM to C#/.NET
   * [Hl7.Cql.Compiler](https://www.nuget.org/packages/Hl7.Cql.Compiler)
-  * [Hl7.Cql.CodeGeneration](https://www.nuget.org/packages/Hl7.Cql.CodeGeneration)
+  * [Hl7.Cql.CodeGeneration.NET](https://www.nuget.org/packages/Hl7.Cql.CodeGeneration.NET)
 * Packaging
   * [Hl7.Cql.Packaging](https://www.nuget.org/packages/Hl7.Cql.Packaging)
+  * [Hl7.Cql.Packager](https://www.nuget.org/packages/Hl7.Cql.Packager)
 * Invocation
   * [Hl7.Cql.Invocation](https://www.nuget.org/packages/Hl7.Cql.Invocation)
 
