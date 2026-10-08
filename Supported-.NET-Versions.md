@@ -22,11 +22,11 @@ Microsoft's current LTS release is .NET 10. See the [.NET support policy](https:
 
 The full announcement is in [discussion #1426](https://github.com/FirelyTeam/firely-cql-sdk/discussions/1426). The work to remove .NET 8 from the build is tracked in [issue #1427](https://github.com/FirelyTeam/firely-cql-sdk/issues/1427).
 
-## Planned: .NET 11
+## Under consideration: .NET 11
 
 [.NET 11 reaches GA on 10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), the same day .NET 8 reaches end of support, and is a Standard Term Support release with 24 months of support.
 
-Adding `net11.0` to the supported matrix is planned alongside the removal of `net8.0`, and is tracked in [issue #1427](https://github.com/FirelyTeam/firely-cql-sdk/issues/1427). **The release in which this lands has not yet been decided** — this page will be updated with the version once it is, and the matrix above reflects what currently ships rather than what is planned.
+Adding `net11.0` to the supported matrix **is being considered** alongside the removal of `net8.0`, and is tracked in [issue #1427](https://github.com/FirelyTeam/firely-cql-sdk/issues/1427). It has **not been decided**, and no release has been committed to. This page will be updated if and when that changes; the matrix above reflects what currently ships.
 
 ## Related
 
