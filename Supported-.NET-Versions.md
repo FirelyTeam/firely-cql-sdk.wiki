@@ -22,11 +22,17 @@ Microsoft's current LTS release is .NET 10. See the [.NET support policy](https:
 
 The full announcement is in [discussion #1426](https://github.com/FirelyTeam/firely-cql-sdk/discussions/1426). The work to remove .NET 8 from the build is tracked in [issue #1427](https://github.com/FirelyTeam/firely-cql-sdk/issues/1427).
 
-## Under consideration: .NET 11
+## .NET 11
 
 [.NET 11 reaches GA on 10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), the same day .NET 8 reaches end of support, and is a Standard Term Support release with 24 months of support.
 
-Adding `net11.0` to the supported matrix **is being considered** alongside the removal of `net8.0`, and is tracked in [issue #1427](https://github.com/FirelyTeam/firely-cql-sdk/issues/1427). It has **not been decided**, and no release has been committed to. This page will be updated if and when that changes; the matrix above reflects what currently ships.
+**The CQL SDK will not add a `net11.0` target at this time.** This was investigated alongside the removal of `net8.0` and deliberately ruled out, not deferred by default.
+
+**Applications running on .NET 11 are not blocked.** .NET 11 can consume the SDK's `net10.0` target, so there is nothing to wait for in order to run on it. What is absent is a `net11.0`-specific build, not support for the runtime.
+
+The reason is a dependency: UCUM quantity arithmetic produces different results on .NET 11 than on .NET 10, because [a documented .NET 11 change to `decimal` conversions](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/11/decimal-biginteger-floating-point-conversions) no longer masks a precision loss in `Fhir.Metrics`. Since that affects evaluation results, adding the target before it is fixed would mean shipping a build that computes different answers. Tracked in [issue #1812](https://github.com/FirelyTeam/firely-cql-sdk/issues/1812) and upstream in [FirelyTeam/Fhir.Metrics#45](https://github.com/FirelyTeam/Fhir.Metrics/issues/45).
+
+This page will be updated if that changes.
 
 ## Related
 
