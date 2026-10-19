@@ -81,7 +81,7 @@ Version = 1.2.0-rc.1
 To update the version in the .NET assemblies follow these steps.
 Refer to this example PR [852](https://github.com/FirelyTeam/firely-cql-sdk/pull/852) which upgrades to `2.1.0-beta.1`. (Note that before this, the versioning was done incorrectly on the alpha releases)
 
-1. **Decide the version level first.** Apply [docs/versioning.md](https://github.com/FirelyTeam/firely-cql-sdk/blob/develop/docs/versioning.md) and record which trigger fired. This goes in the release-notes document's `### Version Level` section and in the version-bump PR's description. Do not justify the level by what previous releases did - the history is inconsistent, so precedent proves nothing.
+1. **Decide the version level first.** Apply [docs/versioning.md](https://github.com/FirelyTeam/firely-cql-sdk/blob/develop/docs/versioning.md) and record which trigger fired in the version-bump PR's description. The release notes do not discuss the version level. Do not justify the level by what previous releases did - the history is inconsistent, so precedent proves nothing.
 
 1. Start by creating an issue on the backlog.
 
