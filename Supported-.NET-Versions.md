@@ -6,25 +6,22 @@ This page records which .NET target frameworks the Firely CQL SDK supports, and 
 
 | CQL SDK | Target frameworks |
 | --- | --- |
-| 2.x | `net8.0`, `net10.0` |
+| 2.19.0 and later | `net10.0` |
+| 2.18.0 and earlier | `net8.0`, `net10.0` |
 
-## Announcement: end of .NET 8 support for CQL SDK 2.x
+## .NET 8 support has ended
 
-**.NET 8 reaches End of Support on 10 November 2026.** After that date Microsoft provides no further security updates, servicing releases or technical support for .NET 8, and **CQL SDK 2.x no longer supports .NET 8**.
+**.NET 8 reached End of Support on 10 November 2026, and CQL SDK 2.x no longer supports it.** Microsoft provides no further security updates, servicing releases or technical support for .NET 8.
 
-From 10 November 2026 onward:
+- **2.18.0 is the last release with a `net8.0` target.** From 2.19.0 the SDK targets `net10.0` only.
+- **No further compatibility validation or issue resolution is provided for .NET 8**, including for 2.18.0 and earlier running on it.
+- **Applications still on .NET 8 must move to .NET 10 to take 2.19.0 or later.** .NET 10 is Microsoft's current LTS release; see the [.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) for lifecycle dates.
 
-- .NET 8 is an unsupported runtime for CQL SDK 2.x.
-- No further compatibility validation or issue resolution is provided for .NET 8.
-- Applications using CQL SDK 2.x on .NET 8 should move to a supported .NET release before this date.
-
-Microsoft's current LTS release is .NET 10. See the [.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) for lifecycle dates.
-
-The full announcement is in [discussion #1426](https://github.com/FirelyTeam/firely-cql-sdk/discussions/1426). The work to remove .NET 8 from the build is tracked in [issue #1427](https://github.com/FirelyTeam/firely-cql-sdk/issues/1427).
+The announcement is in [discussion #1426](https://github.com/FirelyTeam/firely-cql-sdk/discussions/1426). The `net8.0` target was removed in [pull request #1810](https://github.com/FirelyTeam/firely-cql-sdk/pull/1810), for [issue #1427](https://github.com/FirelyTeam/firely-cql-sdk/issues/1427).
 
 ## .NET 11
 
-[.NET 11 reaches GA on 10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), the same day .NET 8 reaches end of support, and is a Standard Term Support release with 24 months of support.
+[.NET 11 reached GA on 10 November 2026](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core), the same day .NET 8 reached end of support. It is a Standard Term Support release with 24 months of support.
 
 **The CQL SDK will not add a `net11.0` target at this time.** This was investigated alongside the removal of `net8.0` and deliberately ruled out, not deferred by default.
 
