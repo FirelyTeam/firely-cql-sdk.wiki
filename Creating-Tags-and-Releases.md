@@ -162,6 +162,13 @@ After pushing the new tag from above, manually create a release for it:
 
 1. A few minutes may pass before the Nuget package is visible.
 
+1. **Move the demos to the new release.** Once the packages show on nuget.org, open a PR in
+   [firely-cql-sdk-demos](https://github.com/FirelyTeam/firely-cql-sdk-demos) that sets
+   `CqlSdkVersion` in its [Directory.Packages.props](https://github.com/FirelyTeam/firely-cql-sdk-demos/blob/main/Directory.Packages.props)
+   to the released version. If the release raised `FirelyNetVersion`, raise the demos' `FirelyNetVersion`
+   to at least the same value, or restore reports a package downgrade. Merge the PR once the demos' CI
+   is green. A demo that fails against the release is a regression in the release: file it in this repository.
+
 1. **Announce the release internally.** Post the released version number together with the release
    notes' `tl;dr` section to the **Firely Release** Slack channel. The `tl;dr` exists for exactly
    this purpose - breaking changes, required migrations and highlights in three lines - so paste it
