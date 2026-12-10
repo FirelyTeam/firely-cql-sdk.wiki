@@ -169,15 +169,10 @@ After pushing the new tag from above, manually create a release for it:
    to at least the same value, or restore reports a package downgrade. Merge the PR once the demos' CI
    is green. A demo that fails against the release is a regression in the release: file it in this repository.
 
-1. **Announce the release internally.** Post the released version number together with the release
-   notes' `tl;dr` section to the **Firely Release** Slack channel. The `tl;dr` exists for exactly
-   this purpose - breaking changes, required migrations and highlights in three lines - so paste it
-   as written rather than re-summarising it.
-
-    ⚠️ This channel is **internal to Firely**. It is not a substitute for the GitHub Release, which
-    remains the public record; it is how the rest of Firely - Vonk/Firely Server in particular,
-    which pins this SDK - finds out that a new version is available and whether it needs anything
-    of them.
+1. **The internal announcement is automatic.** A hook posts the new release to the **Firely Release**
+   Slack channel; there is nothing to post by hand. The channel is internal to Firely and is how the
+   rest of Firely, Vonk/Firely Server in particular, learns that a new version is available. The GitHub
+   Release remains the public record.
 
 ## Nuget Packages
 
